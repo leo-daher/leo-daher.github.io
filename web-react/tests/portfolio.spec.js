@@ -162,7 +162,7 @@ test("professional experience links open localized contributions and keep both L
     .filter({ hasText: "Visagio" })
     .click();
   await expect(page).toHaveURL(/\/pt\/experiencias#visagio$/);
-  await expect(page.locator(".experience-record")).toHaveCount(13);
+  await expect(page.locator(".experience-record")).toHaveCount(12);
   await expect(page.locator("#visagio")).toContainText(
     "Configurei instâncias AWS EC2",
   );
@@ -216,7 +216,7 @@ test("home client logos open Conkord, Radix and the separate Águas de Portugal 
       await expect(page).toHaveURL(
         `http://127.0.0.1:4173${prefix}/experiencias#${id}`,
       );
-      await expect(page.locator(`.experience-record#${id}`)).toBeInViewport();
+      await expect(page.locator(`#${id}`)).toBeInViewport();
     }
   }
 });
@@ -227,9 +227,12 @@ test("Conkord groups eleven working project links and Radix stays limited to its
   for (const locale of ["pt", "en"]) {
     const prefix = locale === "pt" ? "/pt" : "";
     await page.goto(`${prefix}/experiencias#conkord`);
-    await expect(page.locator(".experience-record")).toHaveCount(13);
+    await expect(page.locator(".experience-record")).toHaveCount(12);
     const conkord = page.locator(".experience-record#conkord");
     await expect(conkord).toContainText(/mobile/i);
+    await expect(conkord.locator("#monchique")).toContainText(
+      "Águas de Monchique",
+    );
     await expect(conkord).toContainText(
       locale === "pt" ? /lider|coordena/i : /lead|led|coordina/i,
     );
@@ -246,7 +249,9 @@ test("Conkord groups eleven working project links and Radix stays limited to its
     ).toEqual(conkordProjectPaths.map((path) => `${prefix}${path}`).sort());
     await expect(conkord.locator("a img")).toHaveCount(11);
     await expect(
-      conkord.locator(".experience-contribution-label, .experience-stack"),
+      conkord.locator(
+        ":scope > .experience-contribution-label, :scope > .experience-stack",
+      ),
     ).toHaveCount(0);
     await expect(
       conkord.locator('a[href$="#conkord"], a[href$="#aguas-de-portugal"]'),
@@ -723,7 +728,7 @@ test("project and certificates remain readable with JavaScript disabled", async 
   await expect(page.locator(".certificate-card")).toHaveCount(14);
   await expect(page.locator("main")).toContainText("Anthropic");
   await page.goto("http://127.0.0.1:4173/pt/experiencias/");
-  await expect(page.locator(".experience-record")).toHaveCount(13);
+  await expect(page.locator(".experience-record")).toHaveCount(12);
   await expect(page.locator("#fullsix")).toContainText("API Python de OCR");
   await context.close();
 });
