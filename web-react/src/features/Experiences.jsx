@@ -124,8 +124,38 @@ export function ExperiencesSection() {
   );
 }
 
+function ExperienceDetails({ item, heading: Heading = "h3" }) {
+  const { locale, t } = usePortfolio();
+  const contributions = item[locale].contributions;
+  return (
+    <>
+      {item.id !== "conkord" && contributions.length > 0 && (
+        <>
+          <Heading className="experience-contribution-label">
+            {t("appContributionLabel")}
+          </Heading>
+          <ul>
+            {contributions.map((contribution) => (
+              <li key={contribution}>{contribution}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {item.stack.length > 0 && (
+        <p
+          className="experience-stack"
+          aria-label={`${t("appStackLabel")}: ${item.stack.join(", ")}`}
+        >
+          {item.stack.join(" · ")}
+        </p>
+      )}
+    </>
+  );
+}
+
 export function ExperiencesPage() {
   const { locale, t } = usePortfolio();
+  const monchique = EXPERIENCES.find((item) => item.id === "monchique");
   return (
     <section className="section-frame experiences-page">
       <SectionHeading
@@ -136,43 +166,29 @@ export function ExperiencesPage() {
         copyBelowTitle
       />
       <div className="experience-records">
-        {EXPERIENCES.map((item) => {
-          const contributions = item[locale].contributions;
-          return (
-            <article
-              id={item.id}
-              className={`experience-record${item.id === "conkord" ? " experience-record--consultancy" : ""}`}
-              key={item.id}
-            >
-              <ExperienceHeading
-                item={item}
-                level={2}
-                minimal={item.id === "radix"}
-              />
-              {item.id !== "conkord" && contributions.length > 0 && (
-                <>
-                  <h3 className="experience-contribution-label">
-                    {t("appContributionLabel")}
-                  </h3>
-                  <ul>
-                    {contributions.map((contribution) => (
-                      <li key={contribution}>{contribution}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {item.stack.length > 0 && (
-                <p
-                  className="experience-stack"
-                  aria-label={`${t("appStackLabel")}: ${item.stack.join(", ")}`}
-                >
-                  {item.stack.join(" · ")}
-                </p>
-              )}
-              {item.id === "conkord" && <ExperienceProjects item={item} />}
-            </article>
-          );
-        })}
+        {EXPERIENCES.filter((item) => item !== monchique).map((item) => (
+          <article
+            id={item.id}
+            className={`experience-record${item.id === "conkord" ? " experience-record--consultancy" : ""}`}
+            key={item.id}
+          >
+            <ExperienceHeading
+              item={item}
+              level={2}
+              minimal={item.id === "radix"}
+            />
+            <ExperienceDetails item={item} />
+            {item.id === "conkord" && (
+              <>
+                <ExperienceProjects item={item} />
+                <section id={monchique.id} className="experience-client">
+                  <ExperienceHeading item={monchique} />
+                  <ExperienceDetails item={monchique} heading="h4" />
+                </section>
+              </>
+            )}
+          </article>
+        ))}
       </div>
       <a className="experience-view-all" href={routeHref("/apps", locale)}>
         {t("experiencePublishedApps")} <Icon name="arrow-right" size={20} />
