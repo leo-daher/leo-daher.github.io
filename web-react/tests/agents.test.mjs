@@ -175,6 +175,8 @@ test("personal projects expose their official links without inheriting each othe
     const windowLine = promosaicoBlock
       .split("\n")
       .find((line) => line.includes(number(window24h.writes)));
+    assert.match(section, /<strong lang="en">DAILY<\/strong>/);
+    assert.match(windowLine, /\bDAILY\b/);
     assert.match(windowLine, locale === "pt" ? /24 horas/ : /24 hours/);
     const end = new Intl.DateTimeFormat(locale === "pt" ? "pt-BR" : "en", {
       timeZone: "America/Sao_Paulo",

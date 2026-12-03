@@ -248,7 +248,7 @@ export function PromosaicoProject() {
           </div>
           <div className="promo-metrics">
             <p className="promo-window">
-              {copy.window}{" "}
+              <strong lang="en">DAILY</strong> · {copy.window}{" "}
               <time dateTime={window.end}>
                 {date} · {time}
               </time>{" "}

@@ -229,8 +229,8 @@ function promosaicoMarkdown(locale) {
       }).format(new Date(end));
       bullets.unshift(
         pt
-          ? `- Nas 24 horas encerradas em ${endLabel} (Brasília), foram registradas ${number(writes)} escritas e pelo menos ${number(prices)} observações de preço.`
-          : `- In the 24 hours ending ${endLabel} (Brasília time), the monitor recorded ${number(writes)} row writes and at least ${number(prices)} price observations.`,
+          ? `- **DAILY** · Nas 24 horas encerradas em ${endLabel} (Brasília), foram registradas ${number(writes)} escritas e pelo menos ${number(prices)} observações de preço.`
+          : `- **DAILY** · In the 24 hours ending ${endLabel} (Brasília time), the monitor recorded ${number(writes)} row writes and at least ${number(prices)} price observations.`,
         pt
           ? `- Houve ${number(inserted)} inserções, ${number(updated)} atualizações e ${number(deleted)} exclusões nessa janela.`
           : `- That window included ${number(inserted)} inserts, ${number(updated)} updates and ${number(deleted)} deletes.`,
