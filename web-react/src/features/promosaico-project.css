@@ -15,9 +15,9 @@
 }
 .promo-header {
   display: grid;
-  grid-template-columns: 0.95fr 1fr;
-  align-items: center;
-  gap: clamp(24px, 5vw, 64px);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
   padding: clamp(22px, 3.5vw, 44px);
 }
 .promo-name {
@@ -64,26 +64,34 @@
   color: var(--ink);
 }
 .promo-metrics {
-  padding-inline-start: clamp(20px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 30px);
+}
+.promo-metric-group {
+  min-width: 0;
+  padding-inline-start: clamp(14px, 2vw, 26px);
   border-inline-start: 1px solid var(--outline);
 }
 .promo-window {
+  display: grid;
+  gap: 5px;
   margin: 0 0 16px;
   color: var(--muted);
   font-size: 1rem;
+  line-height: 1.35;
 }
 .promo-window strong {
   color: var(--promo-accent);
   letter-spacing: 0.06em;
 }
 .promo-metrics dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px clamp(20px, 3vw, 40px);
+  display: grid;
+  gap: 14px;
   margin: 0;
 }
 .promo-metrics dl > div {
-  align-self: start;
+  min-width: 0;
   display: flex;
   flex-direction: column-reverse;
   justify-content: end;
@@ -91,11 +99,17 @@
 .promo-metrics dt {
   color: var(--muted);
   font-size: 1.06rem;
+  line-height: 1.35;
+}
+.promo-metrics dt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
 }
 .promo-metrics dd {
   margin: 0 0 2px;
   color: var(--ink);
-  font-size: clamp(1.95rem, 3vw, 2.85rem);
+  font-size: clamp(1.8rem, 2.65vw, 2.5rem);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.055em;
@@ -344,18 +358,40 @@
   margin-top: 4px;
   font-size: 1.16rem;
 }
-@media (max-width: 800px) {
-  .promo-header {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
+@media (min-width: 641px) {
   .promo-metrics {
-    padding: 15px 0 0;
-    border-inline-start: 0;
-    border-top: 1px solid var(--outline);
+    grid-template-rows: repeat(3, auto);
+    row-gap: 14px;
+  }
+  .promo-metric-group {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .promo-window {
+    align-content: start;
+    margin-bottom: 0;
   }
   .promo-metrics dl {
-    gap: 15px 35px;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .promo-metrics dl > div {
+    align-self: start;
+  }
+}
+@media (max-width: 960px) {
+  .promo-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .promo-metrics {
+    padding-top: 16px;
+    border-top: 1px solid var(--outline);
+  }
+  .promo-metric-group:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 }
 @media (max-width: 640px) {
@@ -375,10 +411,22 @@
   .promo-reading {
     padding: 18px;
   }
+  .promo-metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .promo-metric-group {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .promo-metric-group + .promo-metric-group {
+    padding-top: 15px;
+    border-top: 1px solid var(--outline);
+  }
   .promo-metrics dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 115px), 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 12px;
+    align-items: start;
   }
   .promo-metrics dd {
     font-size: clamp(1.55rem, 5.7vw, 1.95rem);

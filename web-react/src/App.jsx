@@ -222,11 +222,11 @@ function Home({ active }) {
         <Hero active={active} />
       </div>
       <Proof />
+      <PromosaicoProject />
       <div className="home-apps" id="apps">
         <AppsSection />
       </div>
       <RecompProject />
-      <PromosaicoProject />
       <ExperiencesSection />
       <Capabilities />
       <Clients />

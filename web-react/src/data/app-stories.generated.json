@@ -164,7 +164,8 @@
         "paragraphs": [
           "O PostgreSQL passou de um milhão de escritas em cada dia de 28 de novembro a 2 de dezembro.",
           "Cada inserção, atualização ou exclusão conta uma escrita. Uma mesma linha pode mudar várias vezes.",
-          "A contagem de preços tem cobertura parcial. Cada captura pode reunir várias observações, inclusive do histórico da loja."
+          "Uma loja pode devolver vários preços históricos na mesma coleta. O DAILY mostra quantas observações o painel conseguiu registrar.",
+          "O total inclui 287 observações antigas que já passaram para resumos. Os registros de coleta confirmam cada uma delas."
         ],
         "id": "scale",
         "dailySeries": [
@@ -206,6 +207,19 @@
           "inserted": 1087610,
           "updated": 1189536,
           "deleted": 243094
+        },
+        "cumulative": {
+          "asOf": "2026-12-03",
+          "writes": {
+            "since": "2026-11-06",
+            "count": 21899467,
+            "qualifier": "at_least"
+          },
+          "prices": {
+            "since": "2026-11-10",
+            "count": 1065068,
+            "qualifier": "at_least"
+          }
         }
       },
       {
@@ -412,7 +426,8 @@
         "paragraphs": [
           "PostgreSQL recorded over a million row writes every day from November 28 through December 2.",
           "Each insert, update or delete counts as one write. The same row can change several times.",
-          "Price counts have partial coverage. A single capture can include several observations from a retailer’s price history."
+          "A retailer can return several historical prices in one collection. DAILY shows how many observations the monitor recorded.",
+          "The total includes 287 older observations that have since been condensed into summaries. Collection records confirm each one."
         ],
         "id": "scale",
         "dailySeries": [
@@ -454,6 +469,19 @@
           "inserted": 1087610,
           "updated": 1189536,
           "deleted": 243094
+        },
+        "cumulative": {
+          "asOf": "2026-12-03",
+          "writes": {
+            "since": "2026-11-06",
+            "count": 21899467,
+            "qualifier": "at_least"
+          },
+          "prices": {
+            "since": "2026-11-10",
+            "count": 1065068,
+            "qualifier": "at_least"
+          }
         }
       },
       {

@@ -3,6 +3,7 @@
     "id": "radar-ofertas",
     "name": "Promosaico",
     "kind": "personal",
+    "primary": true,
     "href": "https://promosaico.com.br/",
     "factId": "promosaico-product",
     "appStoreHref": "https://apps.apple.com/br/app/promosaico/id6831456134",

@@ -236,6 +236,22 @@ function promosaicoMarkdown(locale) {
           : `- That window included ${number(inserted)} inserts, ${number(updated)} updates and ${number(deleted)} deletes.`,
       );
     }
+    if (section.cumulative) {
+      const { asOf, writes, prices } = section.cumulative;
+      const date = new Intl.DateTimeFormat(languageCode(locale), {
+        timeZone: "UTC",
+        dateStyle: "long",
+      });
+      const day = (iso) => date.format(new Date(iso));
+      const lowerBound = pt ? "pelo menos " : "at least ";
+      const value = ({ count, qualifier }) =>
+        (qualifier === "at_least" ? lowerBound : "") + number(count);
+      bullets.push(
+        pt
+          ? `- **TOTAL** · Até ${day(asOf)}, ${value(writes)} escritas no banco desde ${day(writes.since)} e ${value(prices)} observações de preço desde ${day(prices.since)}.`
+          : `- **TOTAL** · As of ${day(asOf)}, ${value(writes)} database row writes since ${day(writes.since)} and ${value(prices)} price observations since ${day(prices.since)}.`,
+      );
+    }
     if (section.timings) {
       const { uncached, cached } = section.timings;
       const range = ({ minMs, maxMs }) =>
@@ -269,6 +285,21 @@ function profileDocument(profile, locale, t, url, interpretation) {
   const words = localizedLabels(locale),
     person = personSchema(profile, t);
   const path = localPath("/", locale);
+  const projectContent = (project) => [
+    `## ${project.name}`,
+    t(project.primary ? "primaryPersonalProject" : "personalProject"),
+    project.description[locale],
+    link(project.name, project.href),
+    ...(project.appStoreHref ? [link("App Store", project.appStoreHref)] : []),
+    ...(project.id === "radar-ofertas" ? promosaicoMarkdown(locale) : []),
+    ...(project.id === "recomp-center"
+      ? [
+          locale === "pt"
+            ? `Retrato da Cloudflare consultado em ${recompSnapshot.asOf}: aproximadamente ${new Intl.NumberFormat("pt-BR").format(recompSnapshot.metrics.visits)} visitas e ${new Intl.NumberFormat("pt-BR").format(recompSnapshot.metrics.requests)} requisições, na janela de 30 dias até a consulta. Inclui tráfego automatizado; não mede usuários únicos ou instalações.`
+            : `Cloudflare snapshot checked on ${recompSnapshot.asOf}: approximately ${new Intl.NumberFormat("en").format(recompSnapshot.metrics.visits)} visits and ${new Intl.NumberFormat("en").format(recompSnapshot.metrics.requests)} requests, in the 30-day window ending at the check. Includes automated traffic; does not measure unique users or installations.`,
+        ]
+      : []),
+  ];
   const lines = [
     `# ${profile.name}`,
     `> ${t("softwareEngineer")} · ${t("aiAutomationEngineer")}`,
@@ -276,6 +307,9 @@ function profileDocument(profile, locale, t, url, interpretation) {
     t("aiSupporting"),
     `## ${words.overview}`,
     `- ${t("yearsBuildingSoftware")}\n- ${t("proofAppsValue")} ${inline(t("proofAppsLabel"))}\n- ${t("proofMarketsLabel")}: ${t("proofMarketsValue")}`,
+    ...projectHighlights
+      .filter((project) => project.primary)
+      .flatMap(projectContent),
     `## ${t("systemTitle")}`,
     ...CAPABILITIES.map(
       ([scope, target]) =>
@@ -287,23 +321,9 @@ function profileDocument(profile, locale, t, url, interpretation) {
       (item) =>
         `- ${link(item.name, url(`${localPath(`/apps/${item.id}`, locale)}/`))}: ${t(item.summary)} ${t(item.metric)}`,
     ).join("\n"),
-    ...projectHighlights.flatMap((project) => [
-      `## ${project.name}`,
-      t("personalProject"),
-      project.description[locale],
-      link(project.name, project.href),
-      ...(project.appStoreHref
-        ? [link("App Store", project.appStoreHref)]
-        : []),
-      ...(project.id === "radar-ofertas" ? promosaicoMarkdown(locale) : []),
-      ...(project.id === "recomp-center"
-        ? [
-            locale === "pt"
-              ? `Retrato da Cloudflare consultado em ${recompSnapshot.asOf}: aproximadamente ${new Intl.NumberFormat("pt-BR").format(recompSnapshot.metrics.visits)} visitas e ${new Intl.NumberFormat("pt-BR").format(recompSnapshot.metrics.requests)} requisições, na janela de 30 dias até a consulta. Inclui tráfego automatizado; não mede usuários únicos ou instalações.`
-              : `Cloudflare snapshot checked on ${recompSnapshot.asOf}: approximately ${new Intl.NumberFormat("en").format(recompSnapshot.metrics.visits)} visits and ${new Intl.NumberFormat("en").format(recompSnapshot.metrics.requests)} requests, in the 30-day window ending at the check. Includes automated traffic; does not measure unique users or installations.`,
-          ]
-        : []),
-    ]),
+    ...projectHighlights
+      .filter((project) => !project.primary)
+      .flatMap(projectContent),
     `## ${t("professionalExperienceTitle")}`,
     t("professionalExperienceCopy"),
     FEATURED_EXPERIENCES.map(

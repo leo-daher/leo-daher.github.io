@@ -150,7 +150,11 @@ test("personal projects expose their official links without inheriting each othe
     )?.[1];
     assert.ok(section);
     const personal = locale === "pt" ? "Projeto pessoal" : "Personal project";
-    assert.ok(plainText(section).includes(personal));
+    const primary =
+      locale === "pt"
+        ? "Projeto pessoal principal"
+        : "Primary personal project";
+    assert.ok(plainText(section).includes(primary));
     for (const href of [promosaico.href, promosaico.appStoreHref]) {
       assert.ok(section.includes(`href="${href}"`));
       assert.ok(doc.markdown.includes(href));
@@ -162,7 +166,13 @@ test("personal projects expose their official links without inheriting each othe
     const recompBlock = blocks.find((block) =>
       block.startsWith("Recomp Center\n"),
     );
-    assert.ok(promosaicoBlock.includes(personal));
+    assert.ok(promosaicoBlock.includes(primary));
+    const featuredApps = locale === "pt" ? "Apps em destaque" : "Featured apps";
+    const featuredIndex = blocks.findIndex((block) =>
+      block.startsWith(featuredApps + "\n"),
+    );
+    assert.ok(blocks.indexOf(promosaicoBlock) < featuredIndex);
+    assert.ok(featuredIndex < blocks.indexOf(recompBlock));
     const number = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en")
       .format;
     const story = APP_STORIES[locale].promosaico;
@@ -171,7 +181,9 @@ test("personal projects expose their official links without inheriting each othe
       for (const paragraph of paragraphs)
         assert.ok(promosaicoBlock.includes(`- ${paragraph}`));
     }
-    const { window24h, dailySeries } = story.find(({ id }) => id === "scale");
+    const { window24h, dailySeries, cumulative } = story.find(
+      ({ id }) => id === "scale",
+    );
     const windowLine = promosaicoBlock
       .split("\n")
       .find((line) => line.includes(number(window24h.writes)));
@@ -190,6 +202,52 @@ test("personal projects expose their official links without inheriting each othe
         `${locale === "pt" ? "pelo menos" : "at least"} ${number(window24h.prices)}`,
       ),
     );
+    const totalLine = promosaicoBlock
+      .split("\n")
+      .find((line) => line.includes("**TOTAL**"));
+    assert.ok(totalLine, "Missing cumulative summary in Markdown");
+    assert.ok(
+      promosaicoBlock.indexOf(windowLine) < promosaicoBlock.indexOf(totalLine),
+    );
+    const date = new Intl.DateTimeFormat(locale === "pt" ? "pt-BR" : "en", {
+      timeZone: "UTC",
+      dateStyle: "long",
+    });
+    const formatDate = (iso) => date.format(new Date(iso));
+    assert.ok(totalLine.includes(formatDate(cumulative.asOf)));
+    assert.notEqual(cumulative.writes.since, cumulative.prices.since);
+    const totalHeader = section.indexOf('id="promosaico-total-period"');
+    assert.ok(totalHeader > section.indexOf('id="promosaico-daily-period"'));
+    const totalHtml = section.slice(
+      totalHeader,
+      section.indexOf("</header>", totalHeader),
+    );
+    assert.match(totalHtml, /\bTOTAL\b/);
+    const units =
+      locale === "pt"
+        ? {
+            writes: "escritas no banco desde",
+            prices: "observações de preço desde",
+          }
+        : {
+            writes: "database row writes since",
+            prices: "price observations since",
+          };
+    for (const [key, unit] of Object.entries(units)) {
+      const metric = cumulative[key];
+      const label = `${number(metric.count)} ${unit} ${formatDate(metric.since)}`;
+      const boundedLabel = `${locale === "pt" ? "pelo menos" : "at least"} ${label}`;
+      assert.ok(totalLine.includes(label), label);
+      assert.ok(plainText(totalHtml).includes(number(metric.count)));
+      assert.ok(totalHtml.includes(metric.since));
+      assert.equal(
+        totalLine.includes(boundedLabel),
+        metric.qualifier === "at_least",
+        boundedLabel,
+      );
+      assert.ok(!windowLine.includes(number(metric.count)));
+      assert.ok(!recompBlock.includes(number(metric.count)));
+    }
     for (const { date, writes, prices } of dailySeries)
       assert.ok(
         promosaicoBlock.includes(

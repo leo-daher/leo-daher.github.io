@@ -221,6 +221,7 @@
   "architectureAutomationCopy": "AI-assisted bug investigation and proposed fixes, with mandatory developer review.",
   "architectureAutomationLink": "Explore the investigation workflow",
   "personalProject": "Personal project",
+  "primaryPersonalProject": "Primary personal project",
   "promosaicoWebsite": "Visit promosaico.com.br",
   "promosaicoAppStore": "View on the App Store",
   "recompProjectLabel": "Personal project: Recomp Center",

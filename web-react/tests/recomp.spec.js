@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test("compact project reference follows featured apps and keeps traffic labels accurate", async ({
+test("Recomp Center follows the primary personal project and keeps traffic labels accurate", async ({
   page,
 }) => {
   await page.goto("/pt/");
@@ -30,8 +30,9 @@ test("compact project reference follows featured apps and keeps traffic labels a
   await expect(section.locator(".recomp-metrics-source")).toContainText(
     /28.*2026/,
   );
-  const order = await page.locator(".home-apps + #recomp-center").count();
-  expect(order).toBe(1);
+  await expect(
+    page.locator("#promosaico + .home-apps + #recomp-center"),
+  ).toHaveCount(1);
   await section.locator("summary").click();
   await expect(section.locator("details")).toContainText(
     "incluindo tráfego automatizado",

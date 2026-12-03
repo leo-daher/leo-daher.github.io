@@ -17,6 +17,8 @@ const ui = {
     logo: "Etiqueta de preço em mosaico",
     topics: "Explorar o Promosaico",
     window: "24 horas até",
+    totalThrough: "Acumulado até",
+    since: "Desde",
     zone: "horário de Brasília",
     writes: "escritas no banco",
     prices: "observações de preço",
@@ -40,6 +42,8 @@ const ui = {
     logo: "Mosaic price tag",
     topics: "Explore Promosaico",
     window: "24 hours ending",
+    totalThrough: "Cumulative through",
+    since: "Since",
     zone: "Brasília time",
     writes: "database row writes",
     prices: "price observations",
@@ -60,6 +64,22 @@ const ui = {
     loadingStages: ["First", "As they arrive"],
   },
 };
+
+function MetricCount({ count, minimum, copy, number }) {
+  return (
+    <dd>
+      {minimum && (
+        <>
+          <span className="promo-bound" aria-hidden="true">
+            ≥
+          </span>{" "}
+          <span className="promo-sr-only">{copy.atLeast} </span>
+        </>
+      )}
+      {number.format(count)}
+    </dd>
+  );
+}
 
 function DailyChart({ section, locale, copy, number }) {
   const [metric, setMetric] = useState("writes");
@@ -175,14 +195,16 @@ export function PromosaicoProject() {
   const copy = ui[locale];
   const lang = locale === "pt" ? "pt-BR" : "en-US";
   const number = new Intl.NumberFormat(lang);
-  const window = sections.find((section) => section.id === "scale").window24h;
-  const end = new Date(window.end);
-  const date = new Intl.DateTimeFormat(lang, {
+  const { window24h, cumulative } = sections.find(
+    (section) => section.id === "scale",
+  );
+  const end = new Date(window24h.end);
+  const dates = new Intl.DateTimeFormat(lang, {
     day: "numeric",
     month: "short",
     year: "numeric",
     timeZone: "America/Sao_Paulo",
-  }).format(end);
+  });
   const time = new Intl.DateTimeFormat(lang, {
     hour: "2-digit",
     minute: "2-digit",
@@ -232,7 +254,13 @@ export function PromosaicoProject() {
                 loading="lazy"
               />
               <div>
-                <p className="eyebrow">{t("personalProject")}</p>
+                <p className="eyebrow">
+                  {t(
+                    project.primary
+                      ? "primaryPersonalProject"
+                      : "personalProject",
+                  )}
+                </p>
                 <h2 id="promosaico-title">{project.name}</h2>
               </div>
             </div>
@@ -247,29 +275,82 @@ export function PromosaicoProject() {
             </div>
           </div>
           <div className="promo-metrics">
-            <p className="promo-window">
-              <strong lang="en">DAILY</strong> · {copy.window}{" "}
-              <time dateTime={window.end}>
-                {date} · {time}
-              </time>{" "}
-              ({copy.zone})
-            </p>
-            <dl>
-              <div>
-                <dt>{copy.writes}</dt>
-                <dd>{number.format(window.writes)}</dd>
+            <div
+              className="promo-metric-group"
+              role="group"
+              aria-labelledby="promosaico-daily-period"
+            >
+              <p className="promo-window" id="promosaico-daily-period">
+                <strong lang="en">DAILY</strong>
+                <span>
+                  {copy.window}{" "}
+                  <time dateTime={window24h.end}>
+                    {dates.format(end)} · {time}
+                  </time>{" "}
+                  ({copy.zone})
+                </span>
+              </p>
+              <dl>
+                <div>
+                  <dt>{copy.writes}</dt>
+                  <MetricCount
+                    count={window24h.writes}
+                    copy={copy}
+                    number={number}
+                  />
+                </div>
+                <div>
+                  <dt>{copy.prices}</dt>
+                  <MetricCount
+                    count={window24h.prices}
+                    minimum
+                    copy={copy}
+                    number={number}
+                  />
+                </div>
+              </dl>
+            </div>
+            {cumulative && (
+              <div
+                className="promo-metric-group"
+                role="group"
+                aria-labelledby="promosaico-total-period"
+              >
+                <p className="promo-window" id="promosaico-total-period">
+                  <strong>TOTAL</strong>
+                  <span>
+                    {copy.totalThrough}{" "}
+                    <time dateTime={cumulative.asOf}>
+                      {dates.format(new Date(cumulative.asOf + "T12:00:00Z"))}
+                    </time>
+                  </span>
+                </p>
+                <dl>
+                  {["writes", "prices"].map((key) => {
+                    const { count, qualifier, since } = cumulative[key];
+                    return (
+                      <div key={key}>
+                        <dt>
+                          {copy[key]}{" "}
+                          <small>
+                            {copy.since}{" "}
+                            <time dateTime={since}>
+                              {dates.format(new Date(since + "T12:00:00Z"))}
+                            </time>
+                          </small>
+                        </dt>
+                        <MetricCount
+                          count={count}
+                          minimum={qualifier === "at_least"}
+                          copy={copy}
+                          number={number}
+                        />
+                      </div>
+                    );
+                  })}
+                </dl>
               </div>
-              <div>
-                <dt>{copy.prices}</dt>
-                <dd>
-                  <span className="promo-bound" aria-hidden="true">
-                    ≥
-                  </span>{" "}
-                  <span className="promo-sr-only">{copy.atLeast} </span>
-                  {number.format(window.prices)}
-                </dd>
-              </div>
-            </dl>
+            )}
           </div>
         </header>
         <div className="promo-explorer">
