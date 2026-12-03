@@ -7,9 +7,10 @@
     "href": "https://promosaico.com.br/",
     "factId": "promosaico-product",
     "appStoreHref": "https://apps.apple.com/br/app/promosaico/id6831456134",
+    "googlePlayHref": "https://play.google.com/store/apps/details?id=br.com.promosaico",
     "description": {
-      "pt": "Busca e comparação de ofertas de lojas online, com produtos salvos, site e app para iPhone e iPad publicado na App Store.",
-      "en": "Online-store offer search and comparison, with saved products, a website and an iPhone and iPad app published on the App Store."
+      "pt": "Comparador de preços para web, Android e iOS, com histórico por loja e alertas.",
+      "en": "Price comparison for web, Android and iOS, with price history by retailer and price alerts."
     }
   },
   {

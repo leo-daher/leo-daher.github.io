@@ -160,12 +160,10 @@
     ],
     "promosaico": [
       {
-        "title": "Escala em produção",
+        "title": "Histórico de preços",
         "paragraphs": [
-          "O PostgreSQL passou de um milhão de escritas em cada dia de 28 de novembro a 2 de dezembro.",
-          "Cada inserção, atualização ou exclusão conta uma escrita. Uma mesma linha pode mudar várias vezes.",
-          "Uma loja pode devolver vários preços históricos na mesma coleta. O DAILY mostra quantas observações o painel conseguiu registrar.",
-          "O total inclui 287 observações antigas que já passaram para resumos. Os registros de coleta confirmam cada uma delas."
+          "Cada cotação no PostgreSQL identifica a loja, o anúncio e a hora em que o preço foi observado.",
+          "A compactação preserva o menor preço diário por anúncio e condição de venda."
         ],
         "id": "scale",
         "dailySeries": [
@@ -223,11 +221,10 @@
         }
       },
       {
-        "title": "Como o cache acelera a busca",
+        "title": "Cache em duas camadas",
         "paragraphs": [
-          "O servidor reaproveita resultados por até dez minutos e o app, por até dois minutos. Ambos respeitam a validade da fonte.",
-          "Três buscas na KaBuM! em 6 de novembro de 2026 compararam a primeira consulta com a repetição em cache.",
-          "Se uma loja falha, a busca mantém os resultados disponíveis e o horário original de cada preço."
+          "O cache respeita a validade da fonte, com TTL máximo de 10 min no servidor e 2 min no app Flutter.",
+          "Uma trava no PostgreSQL impede que dois processos repitam a mesma consulta à loja."
         ],
         "id": "cache",
         "timings": {
@@ -242,20 +239,27 @@
         }
       },
       {
-        "title": "Qual preço entra primeiro na fila",
+        "title": "Filas e concorrência",
         "paragraphs": [
-          "Na KaBuM!, os preços mais antigos têm prioridade. Cada ciclo reserva espaço para anúncios que ainda precisam da primeira cotação.",
-          "Pedidos iguais compartilham um trabalho por loja. A fila rejeita resultados atrasados quando outro worker assume a tarefa.",
-          "Em um teste com PostgreSQL, vinte pedidos simultâneos para a mesma busca geraram um único trabalho."
+          "O coletor da KaBuM! prioriza preços desatualizados e reserva parte de cada ciclo para anúncios sem cotação.",
+          "A fila de busca agrupa pedidos por loja e termo. No teste com PostgreSQL, 20 requisições simultâneas compartilharam uma única tarefa.",
+          "A fila usa reservas temporárias (leases). Se um worker parar, outro assume a tarefa quando a reserva expira."
         ],
         "id": "queue"
       },
       {
-        "title": "O que a ficha carrega primeiro",
+        "title": "Circuit breaker e fallback",
         "paragraphs": [
-          "Em anúncios verificados, título, foto e link da loja aparecem enquanto a página busca as ofertas.",
-          "A busca mostra primeiro o catálogo salvo. As ofertas de cada loja entram à medida que chegam.",
-          "Em 2 de dezembro de 2026, um teste em produção exibiu a ficha com a busca suspensa, em desktop e celular emulado."
+          "Na busca síncrona, três falhas seguidas abrem o circuit breaker da loja e pausam novas chamadas.",
+          "O fallback usa o último preço do catálogo com a data original. As outras lojas continuam respondendo."
+        ],
+        "id": "recovery"
+      },
+      {
+        "title": "Carregamento progressivo",
+        "paragraphs": [
+          "Para anúncios verificados, a ficha em React e TypeScript carrega título, foto e link pelo catálogo. As ofertas chegam depois, por loja, via FastAPI.",
+          "No teste em produção, a ficha abriu em telas de 1.440 e 390 px com a consulta de ofertas suspensa."
         ],
         "id": "loading"
       }
@@ -422,12 +426,10 @@
     ],
     "promosaico": [
       {
-        "title": "Production scale",
+        "title": "Price history",
         "paragraphs": [
-          "PostgreSQL recorded over a million row writes every day from November 28 through December 2.",
-          "Each insert, update or delete counts as one write. The same row can change several times.",
-          "A retailer can return several historical prices in one collection. DAILY shows how many observations the monitor recorded.",
-          "The total includes 287 older observations that have since been condensed into summaries. Collection records confirm each one."
+          "Each price record in PostgreSQL identifies the retailer, listing and time of observation.",
+          "Compaction preserves the lowest daily price for each listing and set of sale terms."
         ],
         "id": "scale",
         "dailySeries": [
@@ -485,11 +487,10 @@
         }
       },
       {
-        "title": "How the cache speeds up search",
+        "title": "Two-tier cache",
         "paragraphs": [
-          "The server shares results for up to ten minutes. The app caches them for up to two. Both respect source expiry.",
-          "Three KaBuM! searches on November 6, 2026 compared the initial response with a repeat served from cache.",
-          "If a retailer fails to respond, search keeps available results with the original timestamp for each price."
+          "Cache entries respect source expiry, with a maximum TTL of 10 minutes on the server and 2 minutes in the Flutter app.",
+          "A PostgreSQL advisory lock prevents two processes from sending the same query to a retailer."
         ],
         "id": "cache",
         "timings": {
@@ -504,20 +505,27 @@
         }
       },
       {
-        "title": "Which price gets checked first",
+        "title": "Queues and concurrency",
         "paragraphs": [
-          "The KaBuM! collector prioritizes the oldest prices. Each cycle reserves capacity for listings that still need a first quote.",
-          "Matching searches share one job per retailer. The queue rejects late results after another worker takes over.",
-          "In a PostgreSQL test, twenty simultaneous requests for the same search produced a single job."
+          "The KaBuM! collector prioritizes stale prices and reserves part of each cycle for listings without a price.",
+          "The search queue groups requests by retailer and query. In a PostgreSQL test, 20 concurrent requests shared one job.",
+          "Each worker gets a time-limited lease. If it stops, another worker can take over."
         ],
         "id": "queue"
       },
       {
-        "title": "What the product page loads first",
+        "title": "Circuit breaker and fallback",
         "paragraphs": [
-          "Verified listings show the title, image and retailer link while the page fetches offers.",
-          "Search displays the stored catalog first, then updates the offers as each retailer responds.",
-          "On December 2, 2026, a production test confirmed the initial view with search on hold on desktop and emulated mobile."
+          "In synchronous search, three consecutive failures open the retailer’s circuit breaker and pause new calls.",
+          "The fallback returns the last catalog price with its original timestamp. Other retailers can still return offers."
+        ],
+        "id": "recovery"
+      },
+      {
+        "title": "Progressive loading",
+        "paragraphs": [
+          "For verified listings, the React and TypeScript page loads the title, photo and retailer link from the catalog. Offers arrive separately from each retailer via FastAPI.",
+          "In a production test, the page displayed those details at 1,440 and 390 px while the offer request was still pending."
         ],
         "id": "loading"
       }

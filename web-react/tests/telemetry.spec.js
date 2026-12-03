@@ -244,7 +244,7 @@ test("preferences, menu, scroll, contacts, store links and certificate actions r
   );
   await page.goto(origin + "/apps/van-cranenbroek");
   await page
-    .locator('a[href*="play.google.com"]')
+    .getByRole("link", { name: /Van Cranenbroek · Google Play/ })
     .evaluate((link) => link.click());
   expect(await events(page, "select_outbound_link")).toContainEqual(
     expect.objectContaining({

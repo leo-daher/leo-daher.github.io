@@ -291,6 +291,9 @@ function profileDocument(profile, locale, t, url, interpretation) {
     project.description[locale],
     link(project.name, project.href),
     ...(project.appStoreHref ? [link("App Store", project.appStoreHref)] : []),
+    ...(project.googlePlayHref
+      ? [link("Google Play", project.googlePlayHref)]
+      : []),
     ...(project.id === "radar-ofertas" ? promosaicoMarkdown(locale) : []),
     ...(project.id === "recomp-center"
       ? [
@@ -378,12 +381,19 @@ function profileDocument(profile, locale, t, url, interpretation) {
         url: project.href,
         genre: t("personalProject"),
         description: project.description[locale],
-        ...(project.appStoreHref
+        ...(project.appStoreHref || project.googlePlayHref
           ? {
               hasPart: {
                 "@type": "SoftwareApplication",
                 name: project.name,
-                installUrl: project.appStoreHref,
+                installUrl: [
+                  project.appStoreHref,
+                  project.googlePlayHref,
+                ].filter(Boolean),
+                operatingSystem: [
+                  ...(project.appStoreHref ? ["iOS"] : []),
+                  ...(project.googlePlayHref ? ["Android"] : []),
+                ],
               },
             }
           : {}),

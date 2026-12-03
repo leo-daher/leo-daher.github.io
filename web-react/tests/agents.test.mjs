@@ -140,6 +140,11 @@ test("personal projects expose their official links without inheriting each othe
     promosaico.appStoreHref,
     "https://apps.apple.com/br/app/promosaico/id6831456134",
   );
+  assert.equal(
+    promosaico.googlePlayHref,
+    "https://play.google.com/store/apps/details?id=br.com.promosaico",
+  );
+  const storeLinks = [promosaico.appStoreHref, promosaico.googlePlayHref];
   for (const locale of ["en", "pt"]) {
     const doc = catalog.documents.find(
       (item) => item.id === "profile" && item.locale === locale,
@@ -155,7 +160,7 @@ test("personal projects expose their official links without inheriting each othe
         ? "Projeto pessoal principal"
         : "Primary personal project";
     assert.ok(plainText(section).includes(primary));
-    for (const href of [promosaico.href, promosaico.appStoreHref]) {
+    for (const href of [promosaico.href, ...storeLinks]) {
       assert.ok(section.includes(`href="${href}"`));
       assert.ok(doc.markdown.includes(href));
     }
@@ -167,6 +172,13 @@ test("personal projects expose their official links without inheriting each othe
       block.startsWith("Recomp Center\n"),
     );
     assert.ok(promosaicoBlock.includes(primary));
+    for (const [index, name] of ["App Store", "Google Play"].entries()) {
+      const href = storeLinks[index];
+      const markdownLink = `[${name}](${href})`;
+      assert.ok(promosaicoBlock.includes(markdownLink));
+      assert.equal(doc.markdown.split(`](${href})`).length - 1, 1);
+      assert.equal(html.split(`href="${href}"`).length - 1, 1);
+    }
     const featuredApps = locale === "pt" ? "Apps em destaque" : "Featured apps";
     const featuredIndex = blocks.findIndex((block) =>
       block.startsWith(featuredApps + "\n"),
@@ -176,10 +188,23 @@ test("personal projects expose their official links without inheriting each othe
     const number = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en")
       .format;
     const story = APP_STORIES[locale].promosaico;
+    assert.deepEqual(
+      story.map(({ id }) => id),
+      ["scale", "cache", "queue", "recovery", "loading"],
+    );
+    const headings = [...promosaicoBlock.matchAll(/^### (.+)$/gm)].map(
+      ([, heading]) => heading,
+    );
+    assert.deepEqual(
+      headings,
+      story.map(({ title }) => title),
+    );
     for (const { title, paragraphs } of story) {
-      assert.ok(promosaicoBlock.includes(`### ${title}\n\n`));
+      const topic = promosaicoBlock
+        .split(`### ${title}\n\n`)[1]
+        .split("\n### ")[0];
       for (const paragraph of paragraphs)
-        assert.ok(promosaicoBlock.includes(`- ${paragraph}`));
+        assert.ok(topic.includes(`- ${paragraph}`));
     }
     const { window24h, dailySeries, cumulative } = story.find(
       ({ id }) => id === "scale",
@@ -261,7 +286,16 @@ test("personal projects expose their official links without inheriting each othe
       (project) => project.name === "Promosaico",
     );
     assert.equal(projectSchema.genre, personal);
-    assert.equal(projectSchema.hasPart.installUrl, promosaico.appStoreHref);
+    assert.equal(projectSchema.hasPart["@type"], "SoftwareApplication");
+    assert.equal(projectSchema.hasPart.name, promosaico.name);
+    assert.deepEqual(projectSchema.hasPart.installUrl, storeLinks);
+    assert.deepEqual(projectSchema.hasPart.operatingSystem, ["iOS", "Android"]);
+    for (const project of doc.schema.hasPart.filter(
+      (item) => item !== projectSchema,
+    )) {
+      for (const href of storeLinks)
+        assert.ok(!JSON.stringify(project).includes(href));
+    }
   }
 });
 

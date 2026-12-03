@@ -6,16 +6,10 @@ import projects from "../data/project-highlights.generated.json";
 import "./promosaico-project.css";
 
 const project = projects.find((item) => item.id === "radar-ofertas");
-const topicIcons = {
-  scale: "system",
-  cache: "search",
-  queue: "filter",
-  loading: "apps",
-};
 const ui = {
   pt: {
     logo: "Etiqueta de preço em mosaico",
-    topics: "Explorar o Promosaico",
+    topics: "Tópicos técnicos do Promosaico",
     window: "24 horas até",
     totalThrough: "Acumulado até",
     since: "Desde",
@@ -27,20 +21,14 @@ const ui = {
     series: "Série exibida",
     writesButton: "Escritas",
     pricesButton: "Preços registrados",
-    timing: "Tempo de resposta em três buscas na KaBuM!",
+    timing: "Tempo de resposta da busca",
     cached: "Com cache",
     uncached: "Sem cache",
-    querySample: "Amostra de 6 de novembro de 2026",
-    flowQueue: ["Primeira cotação", "Preço mais antigo"],
-    queueDestination: "Coletor da KaBuM!",
-    queueLabel: "Duas prioridades, uma fila de coleta",
-    loadingLabel: "Ordem de exibição na ficha",
-    loadingSteps: ["Foto, título e link", "Ofertas das lojas"],
-    loadingStages: ["Primeiro", "Conforme chegam"],
+    querySample: "KaBuM! · 3 buscas · 6 nov. 2026",
   },
   en: {
     logo: "Mosaic price tag",
-    topics: "Explore Promosaico",
+    topics: "Promosaico engineering topics",
     window: "24 hours ending",
     totalThrough: "Cumulative through",
     since: "Since",
@@ -52,16 +40,10 @@ const ui = {
     series: "Displayed series",
     writesButton: "Row writes",
     pricesButton: "Price observations",
-    timing: "Response time across three KaBuM! searches",
+    timing: "Search response time",
     cached: "Cached",
     uncached: "Uncached",
-    querySample: "Sample from November 6, 2026",
-    flowQueue: ["First price check", "Oldest price"],
-    queueDestination: "KaBuM! collector",
-    queueLabel: "Two priorities, one collection queue",
-    loadingLabel: "How the product page appears",
-    loadingSteps: ["Photo, title and link", "Store offers"],
-    loadingStages: ["First", "As they arrive"],
+    querySample: "KaBuM! · 3 searches · Nov 6, 2026",
   },
 };
 
@@ -156,37 +138,6 @@ function CacheChart({ timings, copy, number }) {
   );
 }
 
-function ProcessDiagram({ topic, copy }) {
-  if (topic === "queue")
-    return (
-      <figure className="promo-figure">
-        <figcaption>{copy.queueLabel}</figcaption>
-        <div className="promo-queue">
-          <div>
-            {copy.flowQueue.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-          <span className="promo-junction" aria-hidden="true" />
-          <strong>{copy.queueDestination}</strong>
-        </div>
-      </figure>
-    );
-  return (
-    <figure className="promo-figure">
-      <figcaption>{copy.loadingLabel}</figcaption>
-      <ol className="promo-order">
-        {copy.loadingSteps.map((label, i) => (
-          <li key={label}>
-            <small>{copy.loadingStages[i]}</small>
-            <strong>{label}</strong>
-          </li>
-        ))}
-      </ol>
-    </figure>
-  );
-}
-
 export function PromosaicoProject() {
   const { locale, t } = usePortfolio();
   const sections = APP_STORIES[locale].promosaico;
@@ -267,11 +218,20 @@ export function PromosaicoProject() {
             <p className="promo-summary">{project.description[locale]}</p>
             <div className="promosaico-project-links">
               <a href={project.href} target="_blank" rel="noreferrer">
-                {t("promosaicoWebsite")} <Icon name="external" size={14} />
+                promosaico.com.br <Icon name="external" size={14} />
               </a>
               <a href={project.appStoreHref} target="_blank" rel="noreferrer">
-                {t("promosaicoAppStore")} <Icon name="external" size={14} />
+                App Store <Icon name="external" size={14} />
               </a>
+              {project.googlePlayHref && (
+                <a
+                  href={project.googlePlayHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Google Play <Icon name="external" size={14} />
+                </a>
+              )}
             </div>
           </div>
           <div className="promo-metrics">
@@ -373,8 +333,7 @@ export function PromosaicoProject() {
                 onKeyDown={(e) => navigate(e, index)}
                 onClick={() => setActive(section.id)}
               >
-                <Icon name={topicIcons[section.id]} size={18} />
-                <span>{section.title}</span>
+                {section.title}
               </button>
             ))}
           </div>
@@ -390,25 +349,24 @@ export function PromosaicoProject() {
                 hidden={active !== section.id}
               >
                 <ul className="promo-bullets">
-                  {section.paragraphs.map((line) => (
-                    <li key={line}>{line}</li>
+                  {section.paragraphs.map((text) => (
+                    <li key={text}>{text}</li>
                   ))}
                 </ul>
-                {section.id === "scale" ? (
+                {section.dailySeries && (
                   <DailyChart
                     section={section}
                     locale={lang}
                     copy={copy}
                     number={number}
                   />
-                ) : section.id === "cache" ? (
+                )}
+                {section.timings && (
                   <CacheChart
                     timings={section.timings}
                     copy={copy}
                     number={number}
                   />
-                ) : (
-                  <ProcessDiagram topic={section.id} copy={copy} />
                 )}
               </div>
             ))}

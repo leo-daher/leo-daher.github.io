@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { APP_STORIES } from "../src/data/app-stories.js";
 
-const topics = ["scale", "cache", "queue", "loading"];
+const topics = ["scale", "cache", "queue", "recovery", "loading"];
 const dailySamples = [
   ["2026-11-27", 817695, 5234],
   ["2026-11-28", 1347041, 105376],
@@ -16,7 +16,9 @@ async function expectActiveTopic(section, topic) {
   const selected = list.getByRole("tab", { selected: true });
   await expect(selected).toHaveId(`promosaico-tab-${topic}`);
   await expect(selected).toHaveAttribute("tabindex", "0");
-  await expect(list.locator('[role="tab"][tabindex="-1"]')).toHaveCount(3);
+  await expect(list.locator('[role="tab"][tabindex="-1"]')).toHaveCount(
+    topics.length - 1,
+  );
   const panel = section.getByRole("tabpanel");
   await expect(panel).toHaveId(`promosaico-panel-${topic}`);
   await expect(panel).toHaveAttribute(
@@ -24,7 +26,9 @@ async function expectActiveTopic(section, topic) {
     `promosaico-tab-${topic}`,
   );
   await expect(panel).toBeVisible();
-  await expect(section.locator('[role="tabpanel"][hidden]')).toHaveCount(3);
+  await expect(section.locator('[role="tabpanel"][hidden]')).toHaveCount(
+    topics.length - 1,
+  );
 }
 
 test.use({ reducedMotion: "reduce" });
@@ -120,6 +124,9 @@ for (const path of ["/", "/pt/"]) {
   }) => {
     await page.goto(path);
     const section = page.locator("#promosaico");
+    const locale = path === "/pt/" ? "pt" : "en";
+    const story = APP_STORIES[locale].promosaico;
+    expect(story.map(({ id }) => id)).toEqual(topics);
     await expect(
       section.getByText(
         path === "/pt/"
@@ -128,15 +135,27 @@ for (const path of ["/", "/pt/"]) {
         { exact: true },
       ),
     ).toBeVisible();
+    for (const [name, href] of [
+      [/App Store/i, "https://apps.apple.com/br/app/promosaico/id6831456134"],
+      [
+        /Google Play/i,
+        "https://play.google.com/store/apps/details?id=br.com.promosaico",
+      ],
+    ]) {
+      const link = section.getByRole("link", { name });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", href);
+      await expect(page.locator(`a[href="${href}"]`)).toHaveCount(1);
+    }
     const list = section.getByRole("tablist");
-    await expect(list.getByRole("tab")).toHaveCount(topics.length);
-    for (const topic of topics) {
-      const tab = list.locator(`#promosaico-tab-${topic}`);
+    const tabs = list.getByRole("tab");
+    await expect(tabs).toHaveText(story.map(({ title }) => title));
+    for (const { id: topic, title } of story) {
+      const tab = list.getByRole("tab", { name: title, exact: true });
       await expect(tab).toHaveAttribute(
         "aria-controls",
         `promosaico-panel-${topic}`,
       );
-      await expect(tab).toHaveAccessibleName(/\S/);
     }
     await expectActiveTopic(section, "scale");
 
@@ -149,13 +168,22 @@ for (const path of ["/", "/pt/"]) {
       );
     }
 
-    for (const topic of ["cache", "queue"]) {
-      await list.locator(`#promosaico-tab-${topic}`).click();
-      await expectActiveTopic(section, topic);
+    for (const { id, title, paragraphs, dailySeries, timings } of story) {
+      await list.getByRole("tab", { name: title, exact: true }).click();
+      await expectActiveTopic(section, id);
+      const panel = section.getByRole("tabpanel");
+      await expect(
+        panel.locator("ul").first().getByRole("listitem"),
+      ).toHaveText(paragraphs);
+      await expect(panel.getByText(title, { exact: true })).toHaveCount(0);
+      if (!dailySeries && !timings)
+        await expect(panel).toHaveText(paragraphs.join(" "), {
+          useInnerText: true,
+        });
     }
-    const queue = list.locator("#promosaico-tab-queue");
-    await queue.focus();
-    await queue.press("End");
+    const recovery = list.locator("#promosaico-tab-recovery");
+    await recovery.focus();
+    await recovery.press("End");
     await expect(list.locator("#promosaico-tab-loading")).toBeFocused();
     await expectActiveTopic(section, "loading");
     await page.keyboard.press("Home");

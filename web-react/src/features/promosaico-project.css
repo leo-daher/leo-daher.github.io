@@ -144,7 +144,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 11px;
   padding: 12px 15px;
   min-height: 46px;
   border-radius: 9px;
@@ -296,67 +295,6 @@
 .promo-timings li {
   grid-template-columns: 5.7em minmax(0, 1fr) 8.5em;
   line-height: 2;
-}
-.promo-queue {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
-  align-items: center;
-  margin-top: 15px;
-  font-size: 1.04rem;
-}
-.promo-queue > div {
-  display: grid;
-  gap: 7px;
-}
-.promo-queue > div span,
-.promo-queue strong,
-.promo-order li {
-  padding: 8px 12px;
-  border-radius: 7px;
-  border: 1px solid var(--outline);
-}
-.promo-queue strong {
-  background: var(--promo-tint);
-  color: var(--promo-accent);
-  text-align: center;
-}
-.promo-junction {
-  position: relative;
-  height: 42px;
-}
-.promo-junction::before {
-  content: "";
-  position: absolute;
-  inset: 0 53% 0 0;
-  border: 1px solid var(--promo-accent);
-  border-left: 0;
-  border-radius: 0 4px 4px 0;
-}
-.promo-junction::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto 47%;
-  border-top: 1px solid var(--promo-accent);
-}
-.promo-order {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 15px 0 0;
-  padding: 0;
-}
-.promo-order small,
-.promo-order strong {
-  display: block;
-}
-.promo-order small {
-  color: var(--promo-accent);
-  font-size: 1rem;
-}
-.promo-order strong {
-  margin-top: 4px;
-  font-size: 1.16rem;
 }
 @media (min-width: 641px) {
   .promo-metrics {
