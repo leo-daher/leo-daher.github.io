@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { request } from "node:http";
 import { readFile } from "node:fs/promises";
+import { APP_STORIES } from "../src/data/app-stories.js";
 import {
   Client,
   StreamableHTTPClientTransport,
@@ -162,6 +163,37 @@ test("personal projects expose their official links without inheriting each othe
       block.startsWith("Recomp Center\n"),
     );
     assert.ok(promosaicoBlock.includes(personal));
+    const number = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en")
+      .format;
+    const story = APP_STORIES[locale].promosaico;
+    for (const { title, paragraphs } of story) {
+      assert.ok(promosaicoBlock.includes(`### ${title}\n\n`));
+      for (const paragraph of paragraphs)
+        assert.ok(promosaicoBlock.includes(`- ${paragraph}`));
+    }
+    const { window24h, dailySeries } = story.find(({ id }) => id === "scale");
+    const windowLine = promosaicoBlock
+      .split("\n")
+      .find((line) => line.includes(number(window24h.writes)));
+    assert.match(windowLine, locale === "pt" ? /24 horas/ : /24 hours/);
+    const end = new Intl.DateTimeFormat(locale === "pt" ? "pt-BR" : "en", {
+      timeZone: "America/Sao_Paulo",
+      dateStyle: "long",
+      timeStyle: "short",
+    }).format(new Date(window24h.end));
+    assert.ok(windowLine.includes(end));
+    assert.match(windowLine, /Brasília/);
+    assert.ok(
+      windowLine.includes(
+        `${locale === "pt" ? "pelo menos" : "at least"} ${number(window24h.prices)}`,
+      ),
+    );
+    for (const { date, writes, prices } of dailySeries)
+      assert.ok(
+        promosaicoBlock.includes(
+          `| ${date} | ${number(writes)} | ${number(prices)} |`,
+        ),
+      );
     assert.ok(recompBlock.includes(personal));
     assert.doesNotMatch(promosaicoBlock, /Cloudflare|2[.,]46|44[.,]33/);
     assert.match(recompBlock, /Cloudflare/);

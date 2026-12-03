@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Etiqueta de preço feita de fragmentos com cordão">
+  <rect width="64" height="64" rx="13" fill="#F4EBDC"/>
+  <g transform="translate(-3.54 3.56)">
+    <g stroke="#F4EBDC" stroke-width="1.45" stroke-linejoin="round">
+      <polygon fill="#15585B" points="11,37 25,24 32,34 22,45"/>
+      <polygon fill="#2B2434" points="25,24 34,13 40,24 32,34"/>
+      <polygon fill="#B8443C" points="22,45 32,34 41,43 31,54"/>
+      <polygon fill="#15585B" points="32,34 40,24 52,31 41,43"/>
+      <polygon fill="#DF983D" points="34,13 51,12 53,29 52,31 40,24"/>
+    </g>
+    <circle cx="44.1" cy="20.6" r="4.25" fill="#F4EBDC"/>
+    <path d="M45.4 20.25C46.7 16.1 52.2 16.3 55.6 12.8C58.8 9.5 57.3 5.2 54.3 5.5C51.5 5.8 50.9 9 53 10.5" fill="none" stroke="#F4EBDC" stroke-width="5.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45.4 20.25C46.7 16.1 52.2 16.3 55.6 12.8C58.8 9.5 57.3 5.2 54.3 5.5C51.5 5.8 50.9 9 53 10.5" fill="none" stroke="#2B2434" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

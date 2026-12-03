@@ -157,6 +157,94 @@
           "Participei da equipe responsável por essa entrega, mas não implementei pessoalmente a funcionalidade de reconhecimento facial. Minha contribuição no projeto está nas frentes Android descritas acima. Esse contexto permite apresentar tanto o trabalho individual quanto o reconhecimento recebido pela equipe com precisão."
         ]
       }
+    ],
+    "promosaico": [
+      {
+        "title": "Escala em produção",
+        "paragraphs": [
+          "O PostgreSQL passou de um milhão de escritas em cada dia de 28 de novembro a 2 de dezembro.",
+          "Cada inserção, atualização ou exclusão conta uma escrita. Uma mesma linha pode mudar várias vezes.",
+          "A contagem de preços tem cobertura parcial. Cada captura pode reunir várias observações, inclusive do histórico da loja."
+        ],
+        "id": "scale",
+        "dailySeries": [
+          {
+            "date": "2026-11-27",
+            "writes": 817695,
+            "prices": 5234
+          },
+          {
+            "date": "2026-11-28",
+            "writes": 1347041,
+            "prices": 105376
+          },
+          {
+            "date": "2026-11-29",
+            "writes": 1812057,
+            "prices": 187144
+          },
+          {
+            "date": "2026-11-30",
+            "writes": 2065604,
+            "prices": 155928
+          },
+          {
+            "date": "2026-12-01",
+            "writes": 1976858,
+            "prices": 179357
+          },
+          {
+            "date": "2026-12-02",
+            "writes": 2231698,
+            "prices": 206430
+          }
+        ],
+        "window24h": {
+          "end": "2026-12-03T15:47:49-03:00",
+          "writes": 2520240,
+          "prices": 242756,
+          "inserted": 1087610,
+          "updated": 1189536,
+          "deleted": 243094
+        }
+      },
+      {
+        "title": "Como o cache acelera a busca",
+        "paragraphs": [
+          "O servidor reaproveita resultados por até dez minutos e o app, por até dois minutos. Ambos respeitam a validade da fonte.",
+          "Três buscas na KaBuM! em 6 de novembro de 2026 compararam a primeira consulta com a repetição em cache.",
+          "Se uma loja falha, a busca mantém os resultados disponíveis e o horário original de cada preço."
+        ],
+        "id": "cache",
+        "timings": {
+          "uncached": {
+            "minMs": 1060,
+            "maxMs": 1890
+          },
+          "cached": {
+            "minMs": 33,
+            "maxMs": 223
+          }
+        }
+      },
+      {
+        "title": "Qual preço entra primeiro na fila",
+        "paragraphs": [
+          "Na KaBuM!, os preços mais antigos têm prioridade. Cada ciclo reserva espaço para anúncios que ainda precisam da primeira cotação.",
+          "Pedidos iguais compartilham um trabalho por loja. A fila rejeita resultados atrasados quando outro worker assume a tarefa.",
+          "Em um teste com PostgreSQL, vinte pedidos simultâneos para a mesma busca geraram um único trabalho."
+        ],
+        "id": "queue"
+      },
+      {
+        "title": "O que a ficha carrega primeiro",
+        "paragraphs": [
+          "Em anúncios verificados, título, foto e link da loja aparecem enquanto a página busca as ofertas.",
+          "A busca mostra primeiro o catálogo salvo. As ofertas de cada loja entram à medida que chegam.",
+          "Em 2 de dezembro de 2026, um teste em produção exibiu a ficha com a busca suspensa, em desktop e celular emulado."
+        ],
+        "id": "loading"
+      }
     ]
   },
   "en": {
@@ -316,6 +404,94 @@
           "During my time on the Venda Digital team, the team delivered facial-recognition authentication and identity verification using the SERPRO API available at the time. The recognition post reproduced on this page names the team and me. It records a collective product delivery.",
           "I was part of the team responsible for that delivery, but did not personally implement the facial-recognition feature. My project contribution covered the Android areas described above. This context presents both individual work and the recognition received by the team accurately."
         ]
+      }
+    ],
+    "promosaico": [
+      {
+        "title": "Production scale",
+        "paragraphs": [
+          "PostgreSQL recorded over a million row writes every day from November 28 through December 2.",
+          "Each insert, update or delete counts as one write. The same row can change several times.",
+          "Price counts have partial coverage. A single capture can include several observations from a retailer’s price history."
+        ],
+        "id": "scale",
+        "dailySeries": [
+          {
+            "date": "2026-11-27",
+            "writes": 817695,
+            "prices": 5234
+          },
+          {
+            "date": "2026-11-28",
+            "writes": 1347041,
+            "prices": 105376
+          },
+          {
+            "date": "2026-11-29",
+            "writes": 1812057,
+            "prices": 187144
+          },
+          {
+            "date": "2026-11-30",
+            "writes": 2065604,
+            "prices": 155928
+          },
+          {
+            "date": "2026-12-01",
+            "writes": 1976858,
+            "prices": 179357
+          },
+          {
+            "date": "2026-12-02",
+            "writes": 2231698,
+            "prices": 206430
+          }
+        ],
+        "window24h": {
+          "end": "2026-12-03T15:47:49-03:00",
+          "writes": 2520240,
+          "prices": 242756,
+          "inserted": 1087610,
+          "updated": 1189536,
+          "deleted": 243094
+        }
+      },
+      {
+        "title": "How the cache speeds up search",
+        "paragraphs": [
+          "The server shares results for up to ten minutes. The app caches them for up to two. Both respect source expiry.",
+          "Three KaBuM! searches on November 6, 2026 compared the initial response with a repeat served from cache.",
+          "If a retailer fails to respond, search keeps available results with the original timestamp for each price."
+        ],
+        "id": "cache",
+        "timings": {
+          "uncached": {
+            "minMs": 1060,
+            "maxMs": 1890
+          },
+          "cached": {
+            "minMs": 33,
+            "maxMs": 223
+          }
+        }
+      },
+      {
+        "title": "Which price gets checked first",
+        "paragraphs": [
+          "The KaBuM! collector prioritizes the oldest prices. Each cycle reserves capacity for listings that still need a first quote.",
+          "Matching searches share one job per retailer. The queue rejects late results after another worker takes over.",
+          "In a PostgreSQL test, twenty simultaneous requests for the same search produced a single job."
+        ],
+        "id": "queue"
+      },
+      {
+        "title": "What the product page loads first",
+        "paragraphs": [
+          "Verified listings show the title, image and retailer link while the page fetches offers.",
+          "Search displays the stored catalog first, then updates the offers as each retailer responds.",
+          "On December 2, 2026, a production test confirmed the initial view with search on hold on desktop and emulated mobile."
+        ],
+        "id": "loading"
       }
     ]
   }

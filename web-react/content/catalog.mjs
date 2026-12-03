@@ -212,6 +212,59 @@ function documentRecord({
   };
 }
 
+function promosaicoMarkdown(locale) {
+  const pt = locale === "pt";
+  const number = new Intl.NumberFormat(languageCode(locale)).format;
+  const lines = [];
+  for (const section of APP_STORIES[locale].promosaico) {
+    lines.push(`### ${section.title}`);
+    const bullets = section.paragraphs.map((paragraph) => `- ${paragraph}`);
+    if (section.window24h) {
+      const { end, writes, prices, inserted, updated, deleted } =
+        section.window24h;
+      const endLabel = new Intl.DateTimeFormat(languageCode(locale), {
+        timeZone: "America/Sao_Paulo",
+        dateStyle: "long",
+        timeStyle: "short",
+      }).format(new Date(end));
+      bullets.unshift(
+        pt
+          ? `- Nas 24 horas encerradas em ${endLabel} (Brasília), foram registradas ${number(writes)} escritas e pelo menos ${number(prices)} observações de preço.`
+          : `- In the 24 hours ending ${endLabel} (Brasília time), the monitor recorded ${number(writes)} row writes and at least ${number(prices)} price observations.`,
+        pt
+          ? `- Houve ${number(inserted)} inserções, ${number(updated)} atualizações e ${number(deleted)} exclusões nessa janela.`
+          : `- That window included ${number(inserted)} inserts, ${number(updated)} updates and ${number(deleted)} deletes.`,
+      );
+    }
+    if (section.timings) {
+      const { uncached, cached } = section.timings;
+      const range = ({ minMs, maxMs }) =>
+        `${number(minMs)}–${number(maxMs)} ms`;
+      bullets.push(
+        pt
+          ? `- Na primeira consulta, os tempos foram de ${range(uncached)}. As repetições em cache levaram ${range(cached)}.`
+          : `- Initial queries took ${range(uncached)}. Cached repeats took ${range(cached)}.`,
+      );
+    }
+    lines.push(bullets.join("\n"));
+    if (section.dailySeries) {
+      lines.push(
+        [
+          pt
+            ? "| Dia de Brasília | Escritas no PostgreSQL | Observações de preço registradas |"
+            : "| Calendar day in Brasília | PostgreSQL row writes | Recorded price observations |",
+          "| --- | ---: | ---: |",
+          ...section.dailySeries.map(
+            ({ date, writes, prices }) =>
+              `| ${date} | ${number(writes)} | ${number(prices)} |`,
+          ),
+        ].join("\n"),
+      );
+    }
+  }
+  return lines;
+}
+
 function profileDocument(profile, locale, t, url, interpretation) {
   const words = localizedLabels(locale),
     person = personSchema(profile, t);
@@ -242,6 +295,7 @@ function profileDocument(profile, locale, t, url, interpretation) {
       ...(project.appStoreHref
         ? [link("App Store", project.appStoreHref)]
         : []),
+      ...(project.id === "radar-ofertas" ? promosaicoMarkdown(locale) : []),
       ...(project.id === "recomp-center"
         ? [
             locale === "pt"
