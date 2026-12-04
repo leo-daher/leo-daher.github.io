@@ -94,7 +94,12 @@ test("home preserves original content, geometry and loaded public assets", async
   );
   await expect(page.locator(".experience-preview")).toHaveCount(4);
   await expect(page.locator(".certificate-highlight")).toHaveCount(3);
-  await expect(page.locator(".client-tile")).toHaveCount(15);
+  await expect(page.locator("#clients .client-tile")).toHaveCount(15);
+  const clientStrip = page.getByRole("region", {
+    name: "Clientes atendidos via Latitudde / Conkord",
+  });
+  await expect(clientStrip.getByRole("img")).toHaveCount(9);
+  await expect(clientStrip.getByRole("button")).toHaveCount(0);
   await expect(page.locator(".contact-card")).toHaveCount(4);
   const viewport = page.viewportSize();
   const bounds = await page.locator(".hero-frame").boundingBox();
@@ -123,7 +128,10 @@ test("home preserves original content, geometry and loaded public assets", async
       }),
     ).toBe(true);
   }
-  for (const img of await page.locator(".client-tile img").all()) {
+  const clientLogos = page.locator(
+    "#clients .client-tile img, .client-strip-logos:not([aria-hidden]) img",
+  );
+  for (const img of await clientLogos.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect
       .poll(() => img.evaluate((e) => e.complete && e.naturalWidth > 0))
