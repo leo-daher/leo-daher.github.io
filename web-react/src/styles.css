@@ -652,88 +652,6 @@ main {
   color: var(--muted);
   margin-top: 8px;
 }
-.clients {
-  margin-top: 92px;
-}
-.client-group {
-  margin-top: 26px;
-}
-.client-group + .client-group {
-  margin-top: 30px;
-}
-.client-group-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-.client-group-label h3 {
-  font-size: 11px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  color: #51f2c2;
-}
-.client-group-label > span {
-  font-size: 9.5px;
-  letter-spacing: 0.7px;
-  color: var(--muted);
-  font-weight: 700;
-}
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-}
-.client-tile {
-  height: 78px;
-  border: 1px solid var(--outline);
-  border-radius: 12px;
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: color-mix(in srgb, var(--surface) 50%, transparent);
-  backdrop-filter: blur(20px);
-  overflow: hidden;
-}
-.client-tile img {
-  width: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-.client-tile.outline img {
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
-}
-.client-tile.mono img {
-  filter: brightness(0) invert(1);
-}
-.client-tile.fullsix img {
-  max-width: 40%;
-  transform: scale(3) translateY(2px);
-}
-.client-tile.code img {
-  width: 42px;
-  margin-right: 7px;
-}
-.client-tile.code span {
-  font-size: 15px;
-  white-space: nowrap;
-}
-a.client-tile {
-  color: inherit;
-  text-decoration: none;
-}
-a.client-tile:focus-visible {
-  outline: 2px solid var(--violet);
-  outline-offset: 4px;
-}
-:root[data-theme="light"] .client-tile.mono img {
-  filter: brightness(0);
-}
-:root[data-theme="light"] .client-tile.visagio img {
-  filter: brightness(0.3);
-}
 .home .certificates-section,
 .home .articles-section,
 .contact {
@@ -964,16 +882,6 @@ a.client-tile:focus-visible {
     opacity: 1;
   }
 }
-@media (max-width: 1147px) {
-  .clients-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-@media (max-width: 767px) {
-  .clients-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 @media (max-width: 747px) {
   .hero-frame {
     height: 620px;
@@ -1038,11 +946,6 @@ a.client-tile:focus-visible {
     display: none;
   }
 }
-@media (max-width: 487px) {
-  .clients-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 439px) {
   .topbar-inner {
     padding: 0 16px;
@@ -1083,7 +986,6 @@ a.client-tile:focus-visible {
     --outline: var(--ink);
   }
   .hero-frame,
-  .client-tile,
   .contact-card {
     backdrop-filter: none;
   }

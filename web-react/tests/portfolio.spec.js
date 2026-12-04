@@ -94,11 +94,11 @@ test("home preserves original content, geometry and loaded public assets", async
   );
   await expect(page.locator(".experience-preview")).toHaveCount(4);
   await expect(page.locator(".certificate-highlight")).toHaveCount(3);
-  await expect(page.locator("#clients .client-tile")).toHaveCount(15);
+  await expect(page.locator("#clients")).toHaveCount(1);
   const clientStrip = page.getByRole("region", {
-    name: "Clientes atendidos via Latitudde / Conkord",
+    name: "Clientes e experiências",
   });
-  await expect(clientStrip.getByRole("img")).toHaveCount(9);
+  await expect(clientStrip.getByRole("img")).toHaveCount(15);
   await expect(clientStrip.getByRole("button")).toHaveCount(0);
   await expect(page.locator(".contact-card")).toHaveCount(4);
   const viewport = page.viewportSize();
@@ -129,7 +129,7 @@ test("home preserves original content, geometry and loaded public assets", async
     ).toBe(true);
   }
   const clientLogos = page.locator(
-    "#clients .client-tile img, .client-strip-logos:not([aria-hidden]) img",
+    ".client-strip-logos:not([aria-hidden]) img",
   );
   for (const img of await clientLogos.all()) {
     await img.scrollIntoViewIfNeeded();
@@ -197,6 +197,29 @@ test("professional experience links open localized contributions and keep both L
     .click();
   await expect(page).toHaveURL(/\/pt\/experiencias#fullsix$/);
   await expect(page.locator("#fullsix")).toContainText("API Python de OCR");
+});
+
+test("client logo links stay clickable in the looping copy without a pause button", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "This test uses mouse hover");
+  await page.goto("/pt/#clients");
+  await expect(page.locator(".opening")).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const strip = page.locator("#clients");
+  const track = strip.locator(".client-strip-track");
+  await expect(strip.getByRole("button")).toHaveCount(0);
+  await expect(track).toHaveCSS("animation-iteration-count", "infinite");
+  await strip.locator(".client-strip-viewport").hover();
+  await expect(track).toHaveCSS("animation-play-state", "paused");
+  await track.evaluate((element) => {
+    element.getAnimations()[0].currentTime = 69_000;
+  });
+  const duplicate = strip.locator(
+    '[aria-hidden="true"].client-strip-logos a[href="/pt/apps/van-cranenbroek"]',
+  );
+  await duplicate.click();
+  await expect(page).toHaveURL(/\/pt\/apps\/van-cranenbroek$/);
 });
 
 test("home client logos open Conkord, Radix and the separate Águas de Portugal experience in both languages", async ({

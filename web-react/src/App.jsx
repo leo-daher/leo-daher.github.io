@@ -19,7 +19,7 @@ import { Header, FabMenu, ContactIcon } from "./components/Navigation.jsx";
 import { SectionHeading } from "./components/SectionHeading.jsx";
 import { Icon } from "./components/Icon.jsx";
 import { Capabilities } from "./features/Capabilities.jsx";
-import { ClientLogoStrip, Clients } from "./features/Clients.jsx";
+import { ClientLogoStrip } from "./features/Clients.jsx";
 import { Hero, Opening } from "./features/Hero.jsx";
 import { AppsSection, AppsPage, AppDetailPage } from "./features/Apps.jsx";
 import { RecompProject } from "./features/RecompProject.jsx";
@@ -212,7 +212,6 @@ function Home({ active }) {
       <RecompProject />
       <ExperiencesSection />
       <Capabilities />
-      <Clients />
       <CertificatesSection />
       <ArticlesSection />
       <Contact />
