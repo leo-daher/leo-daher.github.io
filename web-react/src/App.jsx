@@ -19,7 +19,7 @@ import { Header, FabMenu, ContactIcon } from "./components/Navigation.jsx";
 import { SectionHeading } from "./components/SectionHeading.jsx";
 import { Icon } from "./components/Icon.jsx";
 import { Capabilities } from "./features/Capabilities.jsx";
-import { Clients } from "./features/Clients.jsx";
+import { ClientLogoStrip, Clients } from "./features/Clients.jsx";
 import { Hero, Opening } from "./features/Hero.jsx";
 import { AppsSection, AppsPage, AppDetailPage } from "./features/Apps.jsx";
 import { RecompProject } from "./features/RecompProject.jsx";
@@ -137,23 +137,6 @@ function headElement(tag, selector, attributes) {
   return element;
 }
 
-function Proof() {
-  const { t } = useCurrent();
-  return (
-    <section className="section-frame proof-frame">
-      <div className="proof-strip">
-        <div className="proof-apps">
-          <strong>{t("proofAppsValue")}</strong>
-          <p>{t("proofAppsLabel")}</p>
-        </div>
-        <div className="proof-markets">
-          <span>{t("proofMarketsLabel")}</span>
-          <p>{t("proofMarketsValue")}</p>
-        </div>
-      </div>
-    </section>
-  );
-}
 // Shared sections keep the approved localized copy alongside its visual role.
 import { usePortfolio as useCurrent } from "./context.jsx";
 function Contact() {
@@ -221,7 +204,7 @@ function Home({ active }) {
       <div className="hero-wrapper">
         <Hero active={active} />
       </div>
-      <Proof />
+      <ClientLogoStrip />
       <PromosaicoProject />
       <div className="home-apps" id="apps">
         <AppsSection />

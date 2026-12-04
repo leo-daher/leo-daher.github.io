@@ -52,3 +52,96 @@
     transform: none;
   }
 }
+
+.client-strip {
+  margin-top: 32px;
+}
+.client-strip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 16px;
+  border-block: 1px solid var(--outline);
+}
+.client-strip-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+}
+.client-strip-track,
+.client-strip-logos {
+  display: flex;
+  width: max-content;
+}
+.client-strip-track {
+  animation: client-strip-slide 42s linear infinite;
+}
+.client-strip-logos {
+  gap: 12px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  list-style: none;
+}
+.client-strip .client-tile {
+  width: 148px;
+  height: 62px;
+  padding: 12px 16px;
+  backdrop-filter: none;
+}
+.client-strip-control {
+  min-height: 44px;
+  min-width: 64px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  padding-inline: 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.client-strip-control:hover {
+  background: var(--surface);
+}
+.client-strip-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .client-strip-viewport:hover .client-strip-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes client-strip-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-strip-viewport {
+    mask-image: none;
+  }
+  .client-strip-track,
+  .client-strip-logos {
+    width: 100%;
+    animation: none;
+  }
+  .client-strip-logos {
+    flex-wrap: wrap;
+    padding: 0;
+  }
+  .client-strip .client-tile {
+    flex: 1 0 128px;
+    max-width: 172px;
+  }
+  .client-strip-control,
+  .client-strip-logos[aria-hidden="true"] {
+    display: none;
+  }
+}

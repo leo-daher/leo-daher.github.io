@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { assetUrl, routeHref, usePortfolio } from "../context.jsx";
 import { SectionHeading } from "../components/SectionHeading.jsx";
 import { Icon } from "../components/Icon.jsx";
@@ -31,6 +32,56 @@ function clientPath(name, file) {
     "MAG Seguros": "/apps/mag-venda-digital",
     "Van Cranenbroek": "/apps/van-cranenbroek",
   }[name];
+}
+
+export function ClientLogoStrip() {
+  const { locale } = usePortfolio();
+  const [paused, setPaused] = useState(false);
+  const isPortuguese = locale === "pt";
+  const label = isPortuguese
+    ? "Clientes atendidos via Latitudde / Conkord"
+    : "Clients served through Latitudde / Conkord";
+  const [pause, resume, animationLabel] = isPortuguese
+    ? ["Pausar", "Retomar", "animação dos logotipos"]
+    : ["Pause", "Resume", "logo animation"];
+  const action = paused ? resume : pause;
+
+  return (
+    <section className="section-frame client-strip" aria-label={label}>
+      <div className="client-strip-row">
+        <div className="client-strip-viewport">
+          <div className="client-strip-track" data-paused={paused}>
+            {[false, true].map((duplicate) => (
+              <ul
+                className="client-strip-logos"
+                key={String(duplicate)}
+                aria-hidden={duplicate || undefined}
+                role="list"
+              >
+                {indirect.map(([name, file, style = ""]) => (
+                  <li className={`client-tile ${style}`} key={name}>
+                    <img
+                      src={assetUrl("/assets/client_logos/" + file)}
+                      alt={name}
+                    />
+                    {style === "code" && <span aria-hidden="true">{name}</span>}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          className="client-strip-control"
+          onClick={() => setPaused((current) => !current)}
+          aria-label={`${action} ${animationLabel}`}
+        >
+          {action}
+        </button>
+      </div>
+    </section>
+  );
 }
 
 export function Clients() {
