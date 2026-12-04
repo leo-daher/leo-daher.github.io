@@ -66,7 +66,8 @@
 .client-strip-viewport {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  height: 70px;
+  overflow: clip;
   mask-image: linear-gradient(
     to right,
     transparent,
@@ -110,6 +111,7 @@
 .client-strip-control:hover {
   background: var(--surface);
 }
+.client-strip-viewport:focus-visible .client-strip-track,
 .client-strip-track[data-paused="true"] {
   animation-play-state: paused;
 }
@@ -125,20 +127,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .client-strip-viewport {
+    overflow: auto hidden;
+    scrollbar-width: thin;
     mask-image: none;
   }
-  .client-strip-track,
-  .client-strip-logos {
-    width: 100%;
+  .client-strip-track {
     animation: none;
-  }
-  .client-strip-logos {
-    flex-wrap: wrap;
-    padding: 0;
-  }
-  .client-strip .client-tile {
-    flex: 1 0 128px;
-    max-width: 172px;
   }
   .client-strip-control,
   .client-strip-logos[aria-hidden="true"] {

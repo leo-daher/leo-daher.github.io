@@ -49,7 +49,12 @@ export function ClientLogoStrip() {
   return (
     <section className="section-frame client-strip" aria-label={label}>
       <div className="client-strip-row">
-        <div className="client-strip-viewport">
+        <div
+          className="client-strip-viewport"
+          tabIndex={0}
+          role="group"
+          aria-label={isPortuguese ? "Logotipos dos clientes" : "Client logos"}
+        >
           <div className="client-strip-track" data-paused={paused}>
             {[false, true].map((duplicate) => (
               <ul
