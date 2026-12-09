@@ -2,14 +2,6 @@ import { expect, test } from "@playwright/test";
 import { APP_STORIES } from "../src/data/app-stories.js";
 
 const topics = ["scale", "cache", "queue", "recovery", "loading"];
-const dailySamples = [
-  ["2026-11-27", 817695, 5234],
-  ["2026-11-28", 1347041, 105376],
-  ["2026-11-29", 1812057, 187144],
-  ["2026-11-30", 2065604, 155928],
-  ["2026-12-01", 1976858, 179357],
-  ["2026-12-02", 2231698, 206430],
-];
 
 async function expectActiveTopic(section, topic) {
   const list = section.getByRole("tablist");
@@ -195,21 +187,25 @@ for (const path of ["/", "/pt/"]) {
     page,
   }) => {
     await page.goto(path);
+    const locale = path === "/pt/" ? "pt" : "en";
+    const { dailySeries } = APP_STORIES[locale].promosaico.find(
+      ({ id }) => id === "scale",
+    );
     const panel = page.locator("#promosaico-panel-scale");
     const options = panel.locator("button[aria-pressed]");
     await expect(options).toHaveCount(2);
     const localNumber = new Intl.NumberFormat(path === "/" ? "en-US" : "pt-BR");
     const points = panel.locator("li[data-date]");
-    await expect(points).toHaveCount(dailySamples.length);
+    await expect(points).toHaveCount(dailySeries.length);
 
     const writes = panel.getByRole("button", { name: /writes|escritas/i });
     const prices = panel.getByRole("button", { name: /price|preço/i });
     await expect(writes).toHaveAttribute("aria-pressed", "true");
     await expect(prices).toHaveAttribute("aria-pressed", "false");
-    for (const [button, metricIndex] of [
-      [writes, 1],
-      [prices, 2],
-      [writes, 1],
+    for (const [button, metric] of [
+      [writes, "writes"],
+      [prices, "prices"],
+      [writes, "writes"],
     ]) {
       await button.click();
       await expect(button).toHaveAttribute("aria-pressed", "true");
@@ -217,17 +213,17 @@ for (const path of ["/", "/pt/"]) {
       await expect(panel.getByRole("button", { pressed: false })).toHaveCount(
         1,
       );
-      for (const sample of dailySamples) {
-        const point = panel.locator(`li[data-date="${sample[0]}"]`);
+      for (const sample of dailySeries) {
+        const point = panel.locator(`li[data-date="${sample.date}"]`);
         await expect(
-          point.locator(`time[datetime="${sample[0]}"]`),
+          point.locator(`time[datetime="${sample.date}"]`),
         ).toBeVisible();
         await expect(point).toHaveAttribute(
           "data-value",
-          String(sample[metricIndex]),
+          String(sample[metric]),
         );
         await expect(
-          point.getByText(localNumber.format(sample[metricIndex]), {
+          point.getByText(localNumber.format(sample[metric]), {
             exact: true,
           }),
         ).toBeVisible();

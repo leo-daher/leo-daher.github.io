@@ -168,54 +168,54 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-11-27",
-            "writes": 817695,
-            "prices": 5234
+            "date": "2026-12-03",
+            "writes": 2481114,
+            "prices": 244084
           },
           {
-            "date": "2026-11-28",
-            "writes": 1347041,
-            "prices": 105376
+            "date": "2026-12-04",
+            "writes": 5505433,
+            "prices": 350603
           },
           {
-            "date": "2026-11-29",
-            "writes": 1812057,
-            "prices": 187144
+            "date": "2026-12-05",
+            "writes": 4822761,
+            "prices": 365985
           },
           {
-            "date": "2026-11-30",
-            "writes": 2065604,
-            "prices": 155928
+            "date": "2026-12-06",
+            "writes": 5708061,
+            "prices": 475223
           },
           {
-            "date": "2026-12-01",
-            "writes": 1976858,
-            "prices": 179357
+            "date": "2026-12-07",
+            "writes": 6260827,
+            "prices": 441707
           },
           {
-            "date": "2026-12-02",
-            "writes": 2231698,
-            "prices": 206430
+            "date": "2026-12-08",
+            "writes": 5378612,
+            "prices": 328135
           }
         ],
         "window24h": {
-          "end": "2026-12-03T15:47:49-03:00",
-          "writes": 2520240,
-          "prices": 242756,
-          "inserted": 1087610,
-          "updated": 1189536,
-          "deleted": 243094
+          "end": "2026-12-09T02:37:18-03:00",
+          "writes": 5400100,
+          "prices": 329354,
+          "inserted": 2028560,
+          "updated": 3050516,
+          "deleted": 321024
         },
         "cumulative": {
-          "asOf": "2026-12-03",
+          "asOf": "2026-12-09",
           "writes": {
             "since": "2026-11-06",
-            "count": 21899467,
+            "count": 50739612,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 1065068,
+            "count": 3127694,
             "qualifier": "at_least"
           }
         }
@@ -434,54 +434,54 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-11-27",
-            "writes": 817695,
-            "prices": 5234
+            "date": "2026-12-03",
+            "writes": 2481114,
+            "prices": 244084
           },
           {
-            "date": "2026-11-28",
-            "writes": 1347041,
-            "prices": 105376
+            "date": "2026-12-04",
+            "writes": 5505433,
+            "prices": 350603
           },
           {
-            "date": "2026-11-29",
-            "writes": 1812057,
-            "prices": 187144
+            "date": "2026-12-05",
+            "writes": 4822761,
+            "prices": 365985
           },
           {
-            "date": "2026-11-30",
-            "writes": 2065604,
-            "prices": 155928
+            "date": "2026-12-06",
+            "writes": 5708061,
+            "prices": 475223
           },
           {
-            "date": "2026-12-01",
-            "writes": 1976858,
-            "prices": 179357
+            "date": "2026-12-07",
+            "writes": 6260827,
+            "prices": 441707
           },
           {
-            "date": "2026-12-02",
-            "writes": 2231698,
-            "prices": 206430
+            "date": "2026-12-08",
+            "writes": 5378612,
+            "prices": 328135
           }
         ],
         "window24h": {
-          "end": "2026-12-03T15:47:49-03:00",
-          "writes": 2520240,
-          "prices": 242756,
-          "inserted": 1087610,
-          "updated": 1189536,
-          "deleted": 243094
+          "end": "2026-12-09T02:37:18-03:00",
+          "writes": 5400100,
+          "prices": 329354,
+          "inserted": 2028560,
+          "updated": 3050516,
+          "deleted": 321024
         },
         "cumulative": {
-          "asOf": "2026-12-03",
+          "asOf": "2026-12-09",
           "writes": {
             "since": "2026-11-06",
-            "count": 21899467,
+            "count": 50739612,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 1065068,
+            "count": 3127694,
             "qualifier": "at_least"
           }
         }
