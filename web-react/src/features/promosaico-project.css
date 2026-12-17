@@ -287,6 +287,13 @@
   background: var(--promo-accent);
   transition: width 200ms ease;
 }
+.promo-chart [data-reference] .promo-track > span {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--promo-accent) 0 4px,
+    transparent 4px 6px
+  );
+}
 .promo-figure-note {
   color: var(--muted);
   font-size: 1rem;

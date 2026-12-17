@@ -2,6 +2,34 @@
   "schema_version": 1,
   "certificates": [
     {
+      "id": "udemy-uc-e370fcd2-2c45-457e-9ad1-e358e8dfa728",
+      "credential_id": "UC-e370fcd2-2c45-457e-9ad1-e358e8dfa728",
+      "provider": "udemy",
+      "issuer": "Udemy",
+      "title": "AI Agents & Workflows - The Practical Guide",
+      "holder": "Leone Crespo Daher de Souza",
+      "completed_on": "2026-12-17",
+      "verification_url": "https://www.udemy.com/certificate/UC-e370fcd2-2c45-457e-9ad1-e358e8dfa728/",
+      "course_url": "https://www.udemy.com/course/ai-agents-workflows-the-practical-guide/",
+      "verified_on": "2026-12-17",
+      "verification_status": "verified",
+      "technologies": ["AI", "Agents"],
+      "artifacts": {
+        "pdf": {
+          "path": "assets/certificates/originals/udemy-ai-agents-and-workflows-the-practical-guide.pdf",
+          "media_type": "application/pdf",
+          "bytes": 17131,
+          "sha256": "f267f5cb9ae2b39ba641d68d57601d1d14167319534b08443378478e95b85239"
+        },
+        "image": {
+          "path": "assets/certificates/originals/udemy-ai-agents-and-workflows-the-practical-guide.jpg",
+          "media_type": "image/jpeg",
+          "bytes": 219137,
+          "sha256": "f0a498bef56bf264948068ccfc6857c907a81338ccb3b0b5907130116d7dcc3e"
+        }
+      }
+    },
+    {
       "id": "udemy-uc-46b08eb2-381d-4fd1-a961-d6850f1680ba",
       "credential_id": "UC-46b08eb2-381d-4fd1-a961-d6850f1680ba",
       "provider": "udemy",

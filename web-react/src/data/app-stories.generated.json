@@ -196,7 +196,13 @@
           {
             "date": "2026-12-16",
             "writes": null,
-            "prices": 0
+            "prices": 0,
+            "reference": {
+              "date": "2026-12-10",
+              "writes": 401149,
+              "prices": 235337,
+              "writesQualifier": "at_least"
+            }
           }
         ],
         "window24h": {
@@ -221,7 +227,7 @@
             "qualifier": "at_least"
           }
         },
-        "seriesNote": "O monitor de escritas registrou dados até 17h14 de 15/12 e retomou a medição em 17/12. O arquivo de preços registra zero capturas em 16/12."
+        "seriesNote": "* 16/12 usa 10/12 como referência. As escritas de 10/12 cobrem o período a partir das 17h13."
       },
       {
         "title": "Cache em duas camadas",
@@ -465,7 +471,13 @@
           {
             "date": "2026-12-16",
             "writes": null,
-            "prices": 0
+            "prices": 0,
+            "reference": {
+              "date": "2026-12-10",
+              "writes": 401149,
+              "prices": 235337,
+              "writesQualifier": "at_least"
+            }
           }
         ],
         "window24h": {
@@ -490,7 +502,7 @@
             "qualifier": "at_least"
           }
         },
-        "seriesNote": "Write monitoring stopped at 17:14 Brasília time on December 15 and resumed on December 17. The price archive contains zero captures for December 16."
+        "seriesNote": "* December 16 uses December 10 as a reference. Write counts for December 10 start at 17:13 Brasília time."
       },
       {
         "title": "Two-tier cache",

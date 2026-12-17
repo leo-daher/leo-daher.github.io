@@ -69,7 +69,7 @@ function DailyChart({ section, locale, copy, number }) {
   const [metric, setMetric] = useState("writes");
   const maximum = Math.max(
     1,
-    ...section.dailySeries.map((day) => day[metric] ?? 0),
+    ...section.dailySeries.map((day) => (day.reference ?? day)[metric] ?? 0),
   );
   const date = new Intl.DateTimeFormat(locale, {
     month: "2-digit",
@@ -98,12 +98,19 @@ function DailyChart({ section, locale, copy, number }) {
       )}
       <ul className="promo-chart" aria-label={copy[metric + "Button"]}>
         {section.dailySeries.map((day) => {
-          const count = day[metric];
-          const minimum = day[metric + "Qualifier"] === "at_least";
+          const sample = day.reference ?? day;
+          const count = sample[metric];
+          const minimum = sample[metric + "Qualifier"] === "at_least";
           return (
-            <li key={day.date} data-date={day.date} data-value={count}>
+            <li
+              key={day.date}
+              data-date={day.date}
+              data-value={count}
+              data-reference={day.reference?.date}
+            >
               <time dateTime={day.date}>
                 {date.format(new Date(day.date + "T12:00:00Z"))}
+                {day.reference && "*"}
               </time>
               <span
                 className={count === null ? undefined : "promo-track"}

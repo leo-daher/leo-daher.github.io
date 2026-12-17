@@ -175,7 +175,7 @@ test("returning to a loaded certificate register restores its reading position b
   page,
 }) => {
   await page.goto("/pt/certificacoes");
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(14);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
   const results = page.locator(".certificate-results");
   await results.evaluate((element) =>
     element.scrollTo({ top: 600, behavior: "instant" }),
@@ -191,7 +191,7 @@ test("returning to a loaded certificate register restores its reading position b
   await finishMotion(page);
   await page.goBack();
   await expect(page).toHaveURL(/\/pt\/certificacoes$/);
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(14);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
   expect(
     await results.evaluate((element) => getComputedStyle(element).transform),
   ).toBe("none");

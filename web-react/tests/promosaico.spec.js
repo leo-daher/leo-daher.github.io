@@ -217,11 +217,20 @@ for (const path of ["/", "/pt/"]) {
       await expect(panel.getByRole("button", { pressed: false })).toHaveCount(
         1,
       );
-      for (const sample of dailySeries) {
-        const point = panel.locator(`li[data-date="${sample.date}"]`);
+      for (const row of dailySeries) {
+        const point = panel.locator(`li[data-date="${row.date}"]`);
         await expect(
-          point.locator(`time[datetime="${sample.date}"]`),
+          point.locator(`time[datetime="${row.date}"]`),
         ).toBeVisible();
+        if (row.reference) {
+          await expect(point).toHaveAttribute(
+            "data-reference",
+            row.reference.date,
+          );
+          await expect(point.locator("time")).toContainText("*");
+          await expect(panel.locator(".promo-figure-note")).toBeVisible();
+        }
+        const sample = row.reference ?? row;
         const value = point.locator(".promo-chart-value");
         if (sample[metric] === null) {
           await expect(value).toHaveText(

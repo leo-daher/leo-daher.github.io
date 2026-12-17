@@ -8,14 +8,16 @@ void main() {
     ) async {
       final catalog = await CertificateCatalog.load();
 
-      expect(catalog.certificates, hasLength(14));
+      expect(catalog.certificates, hasLength(15));
       expect(catalog.issuerCount, 3);
-      expect(catalog.certificates.first.completedOn.year, 2026);
+      final latest = catalog.certificates.first;
+      expect(latest.title, 'AI Agents & Workflows - The Practical Guide');
+      expect(latest.completedOn, DateTime(2026, 12, 17));
       expect(
         catalog.groupsByYear.map((group) => group.year),
         orderedEquals([2026, 2024, 2021, 2015]),
       );
-      expect(catalog.groupsByYear[0].certificates, hasLength(11));
+      expect(catalog.groupsByYear[0].certificates, hasLength(12));
       expect(catalog.groupsByYear[1].certificates, hasLength(1));
       expect(catalog.groupsByYear[2].certificates, hasLength(1));
       expect(catalog.groupsByYear[3].certificates, hasLength(1));

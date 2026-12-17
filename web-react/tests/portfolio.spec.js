@@ -477,7 +477,7 @@ test("home scroll is restored after viewing an app and using back", async ({
     .poll(async () => Math.abs((await page.evaluate(() => scrollY)) - before))
     .toBeLessThan(8);
 });
-test("certificates retain 14 records, OR filters, official preview and focus restore", async ({
+test("certificates preserve ordering, OR filters, official preview and focus restore", async ({
   page,
 }) => {
   await page.goto("/pt/");
@@ -486,7 +486,7 @@ test("certificates retain 14 records, OR filters, official preview and focus res
     "LangChain- Agentic AI Engineering with LangChain & LangGraph",
   );
   await page.goto("/pt/certificacoes");
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(14);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
   const mobile = page.viewportSize().width < 621;
   if (mobile)
     await page
@@ -495,12 +495,15 @@ test("certificates retain 14 records, OR filters, official preview and focus res
   await page.getByRole("button", { name: "Flutter", exact: true }).click();
   await expect(page.locator(".certificate-gallery-card")).toHaveCount(1);
   await page.getByRole("button", { name: "AI", exact: true }).click();
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(12);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(13);
   await page
     .getByRole("button", { name: "Limpar filtros", exact: true })
     .click();
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(14);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
   const card = page.locator(".certificate-gallery-card").first();
+  await expect(card).toContainText(
+    "AI Agents & Workflows - The Practical Guide",
+  );
   await card.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(
@@ -512,8 +515,15 @@ test("certificates retain 14 records, OR filters, official preview and focus res
   ).toEqual([]);
   await expect(
     page.getByRole("link", { name: "Validar credencial" }),
-  ).toHaveAttribute("href", /^https:/);
+  ).toHaveAttribute(
+    "href",
+    "https://www.udemy.com/certificate/UC-e370fcd2-2c45-457e-9ad1-e358e8dfa728/",
+  );
   const image = page.locator("dialog img");
+  await expect(image).toHaveAttribute(
+    "src",
+    /udemy-ai-agents-and-workflows-the-practical-guide\.jpg$/,
+  );
   await expect
     .poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0))
     .toBe(true);
@@ -609,7 +619,7 @@ test("all primary pages have one main landmark and pass accessibility checks", a
   ]) {
     await page.goto("/pt" + path);
     if (path === "/certificacoes")
-      await expect(page.locator(".certificate-gallery-card")).toHaveCount(14);
+      await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
     await expect(page.getByRole("main")).toHaveCount(1);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -756,7 +766,7 @@ test("project and certificates remain readable with JavaScript disabled", async 
   );
   await expect(page.locator("main")).toContainText("Flutter");
   await page.goto("http://127.0.0.1:4173/pt/certificacoes/");
-  await expect(page.locator(".certificate-card")).toHaveCount(14);
+  await expect(page.locator(".certificate-card")).toHaveCount(15);
   await expect(page.locator("main")).toContainText("Anthropic");
   await page.goto("http://127.0.0.1:4173/pt/experiencias/");
   await expect(page.locator(".experience-record")).toHaveCount(12);

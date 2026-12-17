@@ -282,10 +282,13 @@ function promosaicoMarkdown(locale) {
             ? "| Dia de Brasília | Escritas no PostgreSQL | Observações de preço registradas |"
             : "| Calendar day in Brasília | PostgreSQL row writes | Recorded price observations |",
           "| --- | ---: | ---: |",
-          ...section.dailySeries.map(
-            (day) =>
-              `| ${day.date} | ${count(day, "writes")} | ${count(day, "prices")} |`,
-          ),
+          ...section.dailySeries.map((day) => {
+            const sample = day.reference ?? day;
+            const label = day.reference
+              ? `${day.date} (ref. ${sample.date})`
+              : day.date;
+            return `| ${label} | ${count(sample, "writes")} | ${count(sample, "prices")} |`;
+          }),
         ].join("\n"),
       );
     }

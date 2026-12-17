@@ -116,7 +116,7 @@ test("all localized pages expose real content, canonical metadata and matching M
       assert.match(body, /<h1[^>]*>.*Leone Daher.*<\/h1>/s);
     }
     if (doc.id === "certificates")
-      assert.equal((body.match(/class="certificate-card /g) || []).length, 14);
+      assert.equal((body.match(/class="certificate-card /g) || []).length, 15);
     if (!["profile"].includes(doc.id))
       assert.ok(!body.includes('id="home"'), doc.path);
     const markdown = await fetch(local(doc.markdownUrl));
@@ -278,7 +278,9 @@ test("personal projects expose their official links without inheriting each othe
       assert.ok(!windowLine.includes(number(metric.count)));
       assert.ok(!recompBlock.includes(number(metric.count)));
     }
-    for (const day of dailySeries) {
+    for (const row of dailySeries) {
+      const day = row.reference ?? row;
+      const label = row.reference ? `${row.date} (ref. ${day.date})` : row.date;
       const cells = ["writes", "prices"].map((metric) => {
         if (day[metric] === null)
           return locale === "pt" ? "Sem dados" : "No data";
@@ -286,11 +288,14 @@ test("personal projects expose their official links without inheriting each othe
         return qualifier + number(day[metric]);
       });
       assert.ok(
-        promosaicoBlock.includes(`| ${day.date} | ${cells.join(" | ")} |`),
+        promosaicoBlock.includes(`| ${label} | ${cells.join(" | ")} |`),
       );
     }
     assert.ok(recompBlock.includes(personal));
-    assert.doesNotMatch(promosaicoBlock, /Cloudflare|2[.,]46|44[.,]33/);
+    assert.doesNotMatch(
+      promosaicoBlock,
+      /Cloudflare|2[.,]460 (?:visitas|visits)|44[.,]330 (?:requisições|requests)/,
+    );
     assert.match(recompBlock, /Cloudflare/);
     const projectSchema = doc.schema.hasPart.find(
       (project) => project.name === "Promosaico",
