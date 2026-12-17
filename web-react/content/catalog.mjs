@@ -227,13 +227,19 @@ function promosaicoMarkdown(locale) {
         dateStyle: "long",
         timeStyle: "short",
       }).format(new Date(end));
+      const qualifier =
+        section.window24h.writesQualifier === "at_least"
+          ? pt
+            ? "pelo menos "
+            : "at least "
+          : "";
       bullets.unshift(
         pt
-          ? `- **DAILY** · Nas 24 horas encerradas em ${endLabel} (Brasília), foram registradas ${number(writes)} escritas e pelo menos ${number(prices)} observações de preço.`
-          : `- **DAILY** · In the 24 hours ending ${endLabel} (Brasília time), the monitor recorded ${number(writes)} row writes and at least ${number(prices)} price observations.`,
+          ? `- **DAILY** · Nas 24 horas encerradas em ${endLabel} (Brasília), foram registradas ${qualifier}${number(writes)} escritas e pelo menos ${number(prices)} observações de preço.`
+          : `- **DAILY** · In the 24 hours ending ${endLabel} (Brasília time), Promosaico recorded ${qualifier}${number(writes)} row writes and at least ${number(prices)} price observations.`,
         pt
-          ? `- Houve ${number(inserted)} inserções, ${number(updated)} atualizações e ${number(deleted)} exclusões nessa janela.`
-          : `- That window included ${number(inserted)} inserts, ${number(updated)} updates and ${number(deleted)} deletes.`,
+          ? `- O monitor registrou ${number(inserted)} inserções, ${number(updated)} atualizações e ${number(deleted)} exclusões nessa janela.`
+          : `- The monitor recorded ${number(inserted)} inserts, ${number(updated)} updates and ${number(deleted)} deletes.`,
       );
     }
     if (section.cumulative) {
@@ -264,6 +270,12 @@ function promosaicoMarkdown(locale) {
     }
     lines.push(bullets.join("\n"));
     if (section.dailySeries) {
+      if (section.seriesNote) lines.push(section.seriesNote);
+      const count = (day, key) => {
+        if (day[key] === null) return pt ? "Sem dados" : "No data";
+        const prefix = day[key + "Qualifier"] === "at_least" ? "≥ " : "";
+        return prefix + number(day[key]);
+      };
       lines.push(
         [
           pt
@@ -271,8 +283,8 @@ function promosaicoMarkdown(locale) {
             : "| Calendar day in Brasília | PostgreSQL row writes | Recorded price observations |",
           "| --- | ---: | ---: |",
           ...section.dailySeries.map(
-            ({ date, writes, prices }) =>
-              `| ${date} | ${number(writes)} | ${number(prices)} |`,
+            (day) =>
+              `| ${day.date} | ${count(day, "writes")} | ${count(day, "prices")} |`,
           ),
         ].join("\n"),
       );

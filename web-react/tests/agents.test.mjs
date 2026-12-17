@@ -222,6 +222,11 @@ test("personal projects expose their official links without inheriting each othe
     }).format(new Date(window24h.end));
     assert.ok(windowLine.includes(end));
     assert.match(windowLine, /Brasília/);
+    const floor = locale === "pt" ? "pelo menos" : "at least";
+    assert.equal(
+      windowLine.includes(`${floor} ${number(window24h.writes)}`),
+      window24h.writesQualifier === "at_least",
+    );
     assert.ok(
       windowLine.includes(
         `${locale === "pt" ? "pelo menos" : "at least"} ${number(window24h.prices)}`,
@@ -273,12 +278,17 @@ test("personal projects expose their official links without inheriting each othe
       assert.ok(!windowLine.includes(number(metric.count)));
       assert.ok(!recompBlock.includes(number(metric.count)));
     }
-    for (const { date, writes, prices } of dailySeries)
+    for (const day of dailySeries) {
+      const cells = ["writes", "prices"].map((metric) => {
+        if (day[metric] === null)
+          return locale === "pt" ? "Sem dados" : "No data";
+        const qualifier = day[metric + "Qualifier"] === "at_least" ? "≥ " : "";
+        return qualifier + number(day[metric]);
+      });
       assert.ok(
-        promosaicoBlock.includes(
-          `| ${date} | ${number(writes)} | ${number(prices)} |`,
-        ),
+        promosaicoBlock.includes(`| ${day.date} | ${cells.join(" | ")} |`),
       );
+    }
     assert.ok(recompBlock.includes(personal));
     assert.doesNotMatch(promosaicoBlock, /Cloudflare|2[.,]46|44[.,]33/);
     assert.match(recompBlock, /Cloudflare/);

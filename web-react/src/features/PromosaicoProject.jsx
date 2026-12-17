@@ -18,6 +18,7 @@ const ui = {
     prices: "observações de preço",
     atLeast: "pelo menos",
     daily: "Atividade por dia",
+    noData: "Sem dados",
     series: "Série exibida",
     writesButton: "Escritas",
     pricesButton: "Preços registrados",
@@ -37,6 +38,7 @@ const ui = {
     prices: "price observations",
     atLeast: "at least",
     daily: "Daily activity",
+    noData: "No data",
     series: "Displayed series",
     writesButton: "Row writes",
     pricesButton: "Price observations",
@@ -65,7 +67,10 @@ function MetricCount({ count, minimum, copy, number }) {
 
 function DailyChart({ section, locale, copy, number }) {
   const [metric, setMetric] = useState("writes");
-  const maximum = Math.max(...section.dailySeries.map((day) => day[metric]));
+  const maximum = Math.max(
+    1,
+    ...section.dailySeries.map((day) => day[metric] ?? 0),
+  );
   const date = new Intl.DateTimeFormat(locale, {
     month: "2-digit",
     day: "2-digit",
@@ -88,20 +93,38 @@ function DailyChart({ section, locale, copy, number }) {
           ))}
         </div>
       </div>
+      {section.seriesNote && (
+        <p className="promo-figure-note">{section.seriesNote}</p>
+      )}
       <ul className="promo-chart" aria-label={copy[metric + "Button"]}>
-        {section.dailySeries.map((day) => (
-          <li key={day.date} data-date={day.date} data-value={day[metric]}>
-            <time dateTime={day.date}>
-              {date.format(new Date(day.date + "T12:00:00Z"))}
-            </time>
-            <span className="promo-track" aria-hidden="true">
-              <span style={{ width: (100 * day[metric]) / maximum + "%" }} />
-            </span>
-            <span className="promo-chart-value">
-              {number.format(day[metric])}
-            </span>
-          </li>
-        ))}
+        {section.dailySeries.map((day) => {
+          const count = day[metric];
+          const minimum = day[metric + "Qualifier"] === "at_least";
+          return (
+            <li key={day.date} data-date={day.date} data-value={count}>
+              <time dateTime={day.date}>
+                {date.format(new Date(day.date + "T12:00:00Z"))}
+              </time>
+              <span
+                className={count === null ? undefined : "promo-track"}
+                aria-hidden="true"
+              >
+                {count > 0 && (
+                  <span style={{ width: (100 * count) / maximum + "%" }} />
+                )}
+              </span>
+              <span className="promo-chart-value">
+                {count !== null && minimum && (
+                  <>
+                    <span aria-hidden="true">≥ </span>
+                    <span className="promo-sr-only">{copy.atLeast} </span>
+                  </>
+                )}
+                {count === null ? copy.noData : number.format(count)}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </figure>
   );
@@ -255,6 +278,7 @@ export function PromosaicoProject() {
                   <dt>{copy.writes}</dt>
                   <MetricCount
                     count={window24h.writes}
+                    minimum={window24h.writesQualifier === "at_least"}
                     copy={copy}
                     number={number}
                   />

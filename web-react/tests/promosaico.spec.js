@@ -89,7 +89,11 @@ for (const path of ["/", "/pt/"]) {
         day.format(new Date(cumulative[metric].since)),
       );
       for (const [row, count, bounded] of [
-        [dayRow, window24h[metric], metric === "prices"],
+        [
+          dayRow,
+          window24h[metric],
+          metric === "prices" || window24h.writesQualifier === "at_least",
+        ],
         [
           totalRow,
           cumulative[metric].count,
@@ -218,15 +222,22 @@ for (const path of ["/", "/pt/"]) {
         await expect(
           point.locator(`time[datetime="${sample.date}"]`),
         ).toBeVisible();
-        await expect(point).toHaveAttribute(
-          "data-value",
-          String(sample[metric]),
-        );
-        await expect(
-          point.getByText(localNumber.format(sample[metric]), {
-            exact: true,
-          }),
-        ).toBeVisible();
+        const value = point.locator(".promo-chart-value");
+        if (sample[metric] === null) {
+          await expect(value).toHaveText(
+            locale === "pt" ? "Sem dados" : "No data",
+          );
+          await expect(point).not.toHaveAttribute("data-value");
+          await expect(point.locator(".promo-track")).toHaveCount(0);
+        } else {
+          await expect(point).toHaveAttribute(
+            "data-value",
+            String(sample[metric]),
+          );
+          await expect(value).toContainText(localNumber.format(sample[metric]));
+          if (sample[metric + "Qualifier"] === "at_least")
+            await expect(value).toContainText("≥");
+        }
       }
     }
   });

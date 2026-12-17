@@ -168,57 +168,60 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-12-03",
-            "writes": 2481114,
-            "prices": 244084
+            "date": "2026-12-11",
+            "writes": 3432842,
+            "prices": 168392
           },
           {
-            "date": "2026-12-04",
-            "writes": 5505433,
-            "prices": 350603
+            "date": "2026-12-12",
+            "writes": 3529597,
+            "prices": 163788
           },
           {
-            "date": "2026-12-05",
-            "writes": 4822761,
-            "prices": 365985
+            "date": "2026-12-13",
+            "writes": 3512202,
+            "prices": 167256
           },
           {
-            "date": "2026-12-06",
-            "writes": 5708061,
-            "prices": 475223
+            "date": "2026-12-14",
+            "writes": 3302020,
+            "prices": 169861
           },
           {
-            "date": "2026-12-07",
-            "writes": 6260827,
-            "prices": 441707
+            "date": "2026-12-15",
+            "writes": 2810227,
+            "prices": 148154,
+            "writesQualifier": "at_least"
           },
           {
-            "date": "2026-12-08",
-            "writes": 5378612,
-            "prices": 328135
+            "date": "2026-12-16",
+            "writes": null,
+            "prices": 0
           }
         ],
         "window24h": {
-          "end": "2026-12-09T02:37:18-03:00",
-          "writes": 5400100,
-          "prices": 329354,
-          "inserted": 2028560,
-          "updated": 3050516,
-          "deleted": 321024
+          "end": "2026-12-17T17:13:39-03:00",
+          "writes": 3701832,
+          "prices": 276638,
+          "inserted": 1179160,
+          "updated": 2317164,
+          "deleted": 205508,
+          "writesQualifier": "at_least"
         },
         "cumulative": {
-          "asOf": "2026-12-09",
+          "asOf": "2026-12-17",
           "writes": {
             "since": "2026-11-06",
-            "count": 50739612,
+            "count": 71428887,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 3127694,
+            "count": 4795653,
             "qualifier": "at_least"
           }
-        }
+        },
+        "seriesNote": "O monitor de escritas registrou dados até 17h14 de 15/12 e retomou a medição em 17/12. O arquivo de preços registra zero capturas em 16/12."
       },
       {
         "title": "Cache em duas camadas",
@@ -434,57 +437,60 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-12-03",
-            "writes": 2481114,
-            "prices": 244084
+            "date": "2026-12-11",
+            "writes": 3432842,
+            "prices": 168392
           },
           {
-            "date": "2026-12-04",
-            "writes": 5505433,
-            "prices": 350603
+            "date": "2026-12-12",
+            "writes": 3529597,
+            "prices": 163788
           },
           {
-            "date": "2026-12-05",
-            "writes": 4822761,
-            "prices": 365985
+            "date": "2026-12-13",
+            "writes": 3512202,
+            "prices": 167256
           },
           {
-            "date": "2026-12-06",
-            "writes": 5708061,
-            "prices": 475223
+            "date": "2026-12-14",
+            "writes": 3302020,
+            "prices": 169861
           },
           {
-            "date": "2026-12-07",
-            "writes": 6260827,
-            "prices": 441707
+            "date": "2026-12-15",
+            "writes": 2810227,
+            "prices": 148154,
+            "writesQualifier": "at_least"
           },
           {
-            "date": "2026-12-08",
-            "writes": 5378612,
-            "prices": 328135
+            "date": "2026-12-16",
+            "writes": null,
+            "prices": 0
           }
         ],
         "window24h": {
-          "end": "2026-12-09T02:37:18-03:00",
-          "writes": 5400100,
-          "prices": 329354,
-          "inserted": 2028560,
-          "updated": 3050516,
-          "deleted": 321024
+          "end": "2026-12-17T17:13:39-03:00",
+          "writes": 3701832,
+          "prices": 276638,
+          "inserted": 1179160,
+          "updated": 2317164,
+          "deleted": 205508,
+          "writesQualifier": "at_least"
         },
         "cumulative": {
-          "asOf": "2026-12-09",
+          "asOf": "2026-12-17",
           "writes": {
             "since": "2026-11-06",
-            "count": 50739612,
+            "count": 71428887,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 3127694,
+            "count": 4795653,
             "qualifier": "at_least"
           }
-        }
+        },
+        "seriesNote": "Write monitoring stopped at 17:14 Brasília time on December 15 and resumed on December 17. The price archive contains zero captures for December 16."
       },
       {
         "title": "Two-tier cache",
