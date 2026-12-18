@@ -688,6 +688,34 @@ test("official MCP client discovers read-only tools and reads/searches source-ba
   }
 });
 
+test("LinkedIn sees the Recomp logo in the initial HTML, independently of the profile", async () => {
+  for (const locale of ["", "/pt"]) {
+    const route = `${prefix}${locale}/in/recomp-center/`;
+    const response = await fetch(origin + route);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const image = new URL(
+      `${prefix}/assets/brand/recomp-center.png`,
+      config.siteOrigin,
+    );
+    assert.ok(
+      html.includes(
+        `property="og:url" content="${new URL(route, config.siteOrigin)}"`,
+      ),
+    );
+    assert.ok(html.includes('property="og:title" content="Recomp Center"'));
+    assert.ok(html.includes(`property="og:image" content="${image}"`));
+    assert.ok(html.includes(`name="twitter:image" content="${image}"`));
+    assert.ok(html.includes(`href="${prefix}${locale}/?ref=in#recomp-center"`));
+    assert.doesNotMatch(html, /http-equiv="refresh"|Icon-squircle/);
+    const png = await fetch(local(image));
+    assert.equal(png.headers.get("content-type"), "image/png");
+    const data = Buffer.from(await png.arrayBuffer());
+    assert.equal(data.readUInt32BE(16), 1200);
+    assert.equal(data.readUInt32BE(20), 630);
+  }
+});
+
 test("public migration preserves social previews, install icons and social redirects without JavaScript", async () => {
   for (const doc of catalog.documents) {
     const html = await (await fetch(local(doc.url))).text();

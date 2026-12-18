@@ -97,6 +97,8 @@ O fluxo de publicação serve esta versão React na raiz do portfólio. Ele veri
 
 Ícones, compartilhamento social, atalhos `/in`, `/ig` e `/fb` com redirecionamento sem JavaScript e o worker de desativação do Flutter preservam a compatibilidade com a publicação anterior.
 
+Para compartilhar o Recomp Center no LinkedIn, use `/in/recomp-center/` ou `/pt/in/recomp-center/`. A URL tem imagem própria no HTML inicial, pois os robôs não recebem o fragmento `#recomp-center`. O navegador abre a seção do projeto com a referência `in`. Sem JavaScript, o link na página leva à mesma seção. A imagem de 1200 × 630 usa o símbolo oficial de `assets/brand/mark.svg` do Recomp Center.
+
 Favicons, ícones de instalação e imagens de compartilhamento têm fundo opaco em degradê horizontal de Canvas (`#08080D`) a D dark (`#30313A`), preenchendo os quatro cantos. Esse fundo foi conferido na barra do Safari 26.6.2, onde o fundo escuro uniforme recebia uma moldura branca adicional. O favicon principal usa `favicon-dark-32.png`, com `rel="icon"`, tamanho e tipo PNG explícitos; os SVGs e nomes anteriores continuam disponíveis. Regenere os PNGs e os aliases de `web/` e `public/` a partir dos dois SVGs de `web/` com `npm run generate:icons` (aceita `PLAYWRIGHT_CHROME_PATH`). Ícones, manifests e prévias usam a revisão `v=20261015-2`. Os SVGs do monograma dentro da página mantêm seu fundo transparente.
 
 Para outro caminho de publicação:

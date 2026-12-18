@@ -9,6 +9,23 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+test("the LinkedIn project card opens Recomp Center and keeps its channel", async ({
+  page,
+}) => {
+  for (const locale of ["", "/pt"]) {
+    await page.goto(`${locale}/in/recomp-center/?utm_campaign=projects`);
+    await expect(page).toHaveURL(
+      `${locale}/?utm_campaign=projects#recomp-center`,
+    );
+    await expect(page.locator("#recomp-center")).toBeInViewport();
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(sessionStorage.getItem("portfolio_attribution")),
+      ),
+    ).toMatchObject({ ref: "in", utm_campaign: "projects" });
+  }
+});
+
 test("Recomp Center follows the primary personal project and keeps traffic labels accurate", async ({
   page,
 }) => {

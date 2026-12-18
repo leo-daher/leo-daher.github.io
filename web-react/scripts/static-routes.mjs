@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { renderRoute } from "../.prerender/entry-server.js";
 import { writeAgentContent, markdownPath } from "./agent-content.mjs";
 import { normalizeBasePath } from "../content/catalog.mjs";
+import projects from "../src/data/project-highlights.generated.json" with { type: "json" };
 
 const basePath = normalizeBasePath(process.env.VITE_BASE_PATH || "/");
 const siteOrigin = process.env.SITE_ORIGIN || "https://leonedaher.com";
@@ -86,20 +87,54 @@ for (const alias of [
   await mkdir(`dist/${alias}`, { recursive: true });
   await writeFile(`dist/${alias}/index.html`, pageHtml(document));
 }
-function redirectHtml(target, canonical, locale = "en", ref) {
+// Fragments never reach link crawlers. Give the project its own URL and keep
+// the generic LinkedIn shortcut and the rest of the portfolio independent.
+function projectPreview(project, locale, url) {
+  const image = escape(publicUrl(`/assets/brand/${project.id}.png`));
+  const name = escape(project.name);
+  const description = escape(project.description[locale]);
+  return `<meta property="og:type" content="website" />
+<meta property="og:url" content="${escape(url)}" />
+<meta property="og:title" content="${name}" />
+<meta property="og:description" content="${description}" />
+<meta property="og:image" content="${image}" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="${name}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${name}" />
+<meta name="twitter:description" content="${description}" />
+<meta name="twitter:image" content="${image}" />
+<meta name="twitter:image:alt" content="${name}" />`;
+}
+function redirectHtml(target, canonical, locale = "en", ref, project) {
   return `<!doctype html>
 <html lang="${locale === "pt" ? "pt-BR" : "en"}"><head>
 <meta charset="UTF-8" />
 <meta name="robots" content="noindex" />
-<meta http-equiv="refresh" content="0;url=${escape(target)}" />
+${project ? projectPreview(project, locale, canonical) : `<meta http-equiv="refresh" content="0;url=${escape(target)}" />`}
 <link rel="canonical" href="${escape(canonical)}" />
-<title>Leone Daher — Portfolio</title>
-<script>const destination=new URL(${JSON.stringify(target).replaceAll("<", "\\u003c")},window.location.href);destination.search=window.location.search;${ref ? `destination.searchParams.set("ref",${JSON.stringify(ref)});try{document.cookie="portfolio_attribution_ref="+${JSON.stringify(ref)}+"; Path=/; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");}catch{}` : ""}destination.hash=window.location.hash;window.location.replace(destination.pathname+destination.search+destination.hash);</script>
+<title>${escape(project?.name ?? "Leone Daher — Portfolio")}</title>
+<script>const destination=new URL(${JSON.stringify(target).replaceAll("<", "\\u003c")},window.location.href);destination.search=window.location.search;${ref ? `destination.searchParams.set("ref",${JSON.stringify(ref)});try{document.cookie="portfolio_attribution_ref="+${JSON.stringify(ref)}+"; Path=/; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");}catch{}` : ""}destination.hash=destination.hash||window.location.hash;window.location.replace(destination.pathname+destination.search+destination.hash);</script>
 </head><body><a href="${escape(target)}">${locale === "pt" ? "Continuar para o portfólio" : "Continue to the portfolio"}</a></body></html>`;
 }
+const recomp = projects.find((project) => project.id === "recomp-center");
 for (const locale of ["en", "pt"]) {
+  const localizedRoot = locale === "pt" ? "pt/" : "";
+  const projectRoute = `${localizedRoot}in/${recomp.id}/`;
+  await mkdir(`dist/${projectRoute}`, { recursive: true });
+  await writeFile(
+    `dist/${projectRoute}index.html`,
+    redirectHtml(
+      `${basePath}${localizedRoot}?ref=in#${recomp.id}`,
+      publicUrl(projectRoute),
+      locale,
+      "in",
+      recomp,
+    ),
+  );
   for (const channel of ["in", "ig", "fb"]) {
-    const localizedRoot = locale === "pt" ? "pt/" : "";
     const route = `${localizedRoot}${channel}`;
     const target = `${basePath}${localizedRoot}?ref=${channel}`;
     await mkdir(`dist/${route}`, { recursive: true });
