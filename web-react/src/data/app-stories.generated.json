@@ -160,17 +160,6 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-12-16",
-            "writes": null,
-            "prices": 0,
-            "reference": {
-              "date": "2026-12-10",
-              "writes": 401149,
-              "prices": 235337,
-              "writesQualifier": "at_least"
-            }
-          },
-          {
             "date": "2026-12-17",
             "writes": 4837835,
             "prices": 342714,
@@ -195,31 +184,35 @@
             "date": "2026-12-21",
             "writes": 5433465,
             "prices": 367331
+          },
+          {
+            "date": "2026-12-22",
+            "writes": 5209749,
+            "prices": 371716
           }
         ],
         "window24h": {
-          "end": "2026-12-22T07:57:20-03:00",
-          "writes": 5392372,
-          "prices": 364620,
-          "inserted": 1635478,
-          "updated": 3392861,
-          "deleted": 364033,
+          "end": "2026-12-23T08:01:46-03:00",
+          "writes": 5257180,
+          "prices": 377832,
+          "inserted": 1654843,
+          "updated": 3226661,
+          "deleted": 375676,
           "writesQualifier": "at_least"
         },
         "cumulative": {
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-23",
           "writes": {
             "since": "2026-11-06",
-            "count": 96193759,
+            "count": 101490229,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 6463145,
+            "count": 6841470,
             "qualifier": "at_least"
           }
-        },
-        "seriesNote": "* 16/12 usa 10/12 como referência. As escritas de 10/12 cobrem o período a partir das 17h13."
+        }
       },
       {
         "title": "Cache em duas camadas",
@@ -427,17 +420,6 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-12-16",
-            "writes": null,
-            "prices": 0,
-            "reference": {
-              "date": "2026-12-10",
-              "writes": 401149,
-              "prices": 235337,
-              "writesQualifier": "at_least"
-            }
-          },
-          {
             "date": "2026-12-17",
             "writes": 4837835,
             "prices": 342714,
@@ -462,31 +444,35 @@
             "date": "2026-12-21",
             "writes": 5433465,
             "prices": 367331
+          },
+          {
+            "date": "2026-12-22",
+            "writes": 5209749,
+            "prices": 371716
           }
         ],
         "window24h": {
-          "end": "2026-12-22T07:57:20-03:00",
-          "writes": 5392372,
-          "prices": 364620,
-          "inserted": 1635478,
-          "updated": 3392861,
-          "deleted": 364033,
+          "end": "2026-12-23T08:01:46-03:00",
+          "writes": 5257180,
+          "prices": 377832,
+          "inserted": 1654843,
+          "updated": 3226661,
+          "deleted": 375676,
           "writesQualifier": "at_least"
         },
         "cumulative": {
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-23",
           "writes": {
             "since": "2026-11-06",
-            "count": 96193759,
+            "count": 101490229,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 6463145,
+            "count": 6841470,
             "qualifier": "at_least"
           }
-        },
-        "seriesNote": "* December 16 uses December 10 as a reference. Write counts for December 10 start at 17:13 Brasília time."
+        }
       },
       {
         "title": "Two-tier cache",
