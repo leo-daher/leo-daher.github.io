@@ -160,11 +160,6 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-12-20",
-            "writes": 5225921,
-            "prices": 365250
-          },
-          {
             "date": "2026-12-21",
             "writes": 5433465,
             "prices": 367331
@@ -188,27 +183,32 @@
             "date": "2026-12-25",
             "writes": 4986614,
             "prices": 354882
+          },
+          {
+            "date": "2026-12-26",
+            "writes": 5356084,
+            "prices": 351458
           }
         ],
         "window24h": {
-          "end": "2026-12-26T08:01:12-03:00",
-          "writes": 4971158,
-          "prices": 353313,
-          "inserted": 1477437,
-          "updated": 3142607,
-          "deleted": 351114,
+          "end": "2026-12-27T11:25:55-03:00",
+          "writes": 5188407,
+          "prices": 355193,
+          "inserted": 1742990,
+          "updated": 3091512,
+          "deleted": 353905,
           "writesQualifier": "at_least"
         },
         "cumulative": {
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "writes": {
             "since": "2026-11-06",
-            "count": 116960046,
+            "count": 122920890,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 7942512,
+            "count": 8359856,
             "qualifier": "at_least"
           }
         }
@@ -419,11 +419,6 @@
         "id": "scale",
         "dailySeries": [
           {
-            "date": "2026-12-20",
-            "writes": 5225921,
-            "prices": 365250
-          },
-          {
             "date": "2026-12-21",
             "writes": 5433465,
             "prices": 367331
@@ -447,27 +442,32 @@
             "date": "2026-12-25",
             "writes": 4986614,
             "prices": 354882
+          },
+          {
+            "date": "2026-12-26",
+            "writes": 5356084,
+            "prices": 351458
           }
         ],
         "window24h": {
-          "end": "2026-12-26T08:01:12-03:00",
-          "writes": 4971158,
-          "prices": 353313,
-          "inserted": 1477437,
-          "updated": 3142607,
-          "deleted": 351114,
+          "end": "2026-12-27T11:25:55-03:00",
+          "writes": 5188407,
+          "prices": 355193,
+          "inserted": 1742990,
+          "updated": 3091512,
+          "deleted": 353905,
           "writesQualifier": "at_least"
         },
         "cumulative": {
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "writes": {
             "since": "2026-11-06",
-            "count": 116960046,
+            "count": 122920890,
             "qualifier": "at_least"
           },
           "prices": {
             "since": "2026-11-10",
-            "count": 7942512,
+            "count": 8359856,
             "qualifier": "at_least"
           }
         }
