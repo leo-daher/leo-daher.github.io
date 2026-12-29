@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+  <radialGradient id="os-blue">
+    <stop stop-color="#305d90" />
+    <stop offset="1" stop-color="#0b1839" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="os-fold" x1="0" x2="1" y1=".8" y2=".1">
+    <stop stop-color="#101b3a" />
+    <stop offset=".34" stop-color="#22335c" />
+    <stop offset=".58" stop-color="#48539a" />
+    <stop offset=".76" stop-color="#7867b3" />
+    <stop offset="1" stop-color="#211d53" />
+  </linearGradient>
+  <linearGradient id="os-ribbon" x1="0" y1="0" x2="1" y2=".7">
+    <stop stop-color="#123b64" />
+    <stop offset=".4" stop-color="#1b3b76" />
+    <stop offset=".72" stop-color="#4e438c" />
+    <stop offset="1" stop-color="#8c568d" />
+  </linearGradient>
+  <filter id="os-soft">
+    <feGaussianBlur stdDeviation="35" />
+  </filter>
+  <filter id="os-edge">
+    <feGaussianBlur stdDeviation="10" />
+  </filter>
+</defs>
+<path d="M0 0h1600v1000H0Z" fill="#050a1b" />
+<ellipse cx="210" cy="150" rx="800" ry="700" fill="url(#os-blue)" />
+<g filter="url(#os-soft)">
+  <path
+    d="M-180-120C390-190 730-20 620 250S80 530 270 860L-100 1180Z"
+    fill="url(#os-ribbon)"
+    opacity=".8"
+  />
+  <path
+    d="M1600-150C1450 220 810 130 1020 480S1400 690 1190 1160H1740Z"
+    fill="url(#os-fold)"
+    opacity=".72"
+  />
+</g>
+<path
+  d="M1450-100C1400 170 740 170 940 430S1500 560 1230 1070"
+  fill="none"
+  stroke="url(#os-fold)"
+  stroke-width="105"
+  opacity=".32"
+  filter="url(#os-edge)"
+/>
+<ellipse
+  cx="670"
+  cy="930"
+  rx="660"
+  ry="420"
+  fill="#493069"
+  opacity=".15"
+  filter="url(#os-soft)"
+/>
+</svg>
