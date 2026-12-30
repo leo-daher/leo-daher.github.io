@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const headline =
   "I get things done without AI. I get things done, faster, with AI.";
 const signature =
-  "Senior Software Engineer. No vibe coding. Coding, with the right tools.";
+  "Senior Software Engineer. No vibe coding. Coding. With the right tools.";
 
 test("DaherOS reveals the comparison and signature in order and replays both", async ({
   page,
@@ -12,6 +12,13 @@ test("DaherOS reveals the comparison and signature in order and replays both", a
   await page.goto("/os");
   await expect(page.getByRole("heading")).toHaveText(headline);
   await expect(page.locator(".signature")).toHaveText(signature);
+  await expect(page.locator(".signature > span")).toHaveText([
+    "No vibe coding. Coding.",
+    "With the right tools.",
+  ]);
+  const emphasis = page.locator(".signature b");
+  await expect(emphasis).toHaveText("Coding.");
+  await expect(emphasis).toHaveCSS("font-weight", "700");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
     `${headline} ${signature}`,
