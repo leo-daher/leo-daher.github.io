@@ -347,34 +347,48 @@ nav a:focus-visible::after {
   nav a:focus-visible {
     transform: translateY(-6px);
   }
+  /* The opening overlaps. Each later pause starts when the previous motion ends. */
+  main {
+    --pause-scale: 1.1;
+    --window-at: calc(120ms * var(--pause-scale));
+    --done-at: calc(350ms * var(--pause-scale));
+    --things-at: calc(var(--done-at) + 670ms + 330ms * var(--pause-scale));
+    --faster-at: calc(var(--things-at) + 500ms + 220ms * var(--pause-scale));
+    --with-at: calc(var(--faster-at) + 420ms + 30ms * var(--pause-scale));
+    --signature-at: calc(var(--with-at) + 400ms + 330ms * var(--pause-scale));
+    --no-vibe-at: calc(var(--signature-at) + 450ms + 80ms * var(--pause-scale));
+    --coding-at: calc(var(--no-vibe-at) + 450ms + 400ms * var(--pause-scale));
+    --tools-at: calc(var(--coding-at) + 320ms + 200ms * var(--pause-scale));
+  }
   .window {
-    animation: open-window 0.85s 0.12s cubic-bezier(0.18, 0.86, 0.24, 1) both;
+    animation: open-window 0.85s var(--window-at)
+      cubic-bezier(0.18, 0.86, 0.24, 1) both;
   }
   .done {
-    animation: expand 0.67s 0.35s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: expand 0.67s var(--done-at) cubic-bezier(0.23, 1, 0.32, 1) both;
   }
   .things {
-    animation: reveal 0.5s 1.35s ease-out both;
+    animation: reveal 0.5s var(--things-at) ease-out both;
   }
   .faster {
-    animation: accelerate 0.42s 2.07s both;
+    animation: accelerate 0.42s var(--faster-at) both;
   }
   .with {
-    animation: reveal 0.4s 2.52s ease-out both;
+    animation: reveal 0.4s var(--with-at) ease-out both;
   }
   .signature,
   .signature span {
-    animation: reveal 0.45s 3.25s ease-out both;
+    animation: reveal 0.45s var(--signature-at) ease-out both;
   }
   .signature span:first-of-type {
-    animation-delay: 3.78s;
+    animation-delay: var(--no-vibe-at);
   }
   .signature b {
     display: inline-block;
-    animation: reveal 0.32s 4.63s ease-out both;
+    animation: reveal 0.32s var(--coding-at) ease-out both;
   }
   .signature span:last-child {
-    animation-delay: 5.15s;
+    animation-delay: var(--tools-at);
   }
 }
 @keyframes open-window {
