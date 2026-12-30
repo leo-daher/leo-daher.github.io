@@ -369,8 +369,12 @@ nav a:focus-visible::after {
   .signature span:first-of-type {
     animation-delay: 3.78s;
   }
+  .signature b {
+    display: inline-block;
+    animation: reveal 0.32s 4.63s ease-out both;
+  }
   .signature span:last-child {
-    animation-delay: 4.25s;
+    animation-delay: 5.15s;
   }
 }
 @keyframes open-window {

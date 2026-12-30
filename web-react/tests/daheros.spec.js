@@ -46,12 +46,16 @@ test("DaherOS reveals the comparison and signature in order and replays both", a
   expect(await sample(2500)).toEqual([1, 1, 1, 0, 0, 0, 0]);
   expect(await sample(3050)).toEqual([1, 1, 1, 1, 0, 0, 0]);
   expect(await sample(3750)).toEqual([1, 1, 1, 1, 1, 0, 0]);
-  expect(await sample(4240)).toEqual([1, 1, 1, 1, 1, 1, 0]);
-  expect(await sample(4800)).toEqual([1, 1, 1, 1, 1, 1, 1]);
+  expect(await sample(4550)).toEqual([1, 1, 1, 1, 1, 1, 0]);
+  await expect(emphasis).toHaveCSS("opacity", "0");
+  expect(await sample(5050)).toEqual([1, 1, 1, 1, 1, 1, 0]);
+  await expect(emphasis).toHaveCSS("opacity", "1");
+  expect(await sample(5700)).toEqual([1, 1, 1, 1, 1, 1, 1]);
   const replay = page.getByRole("button", { name: "Replay" });
   await replay.click();
   await expect(page.locator(".faster")).toHaveCSS("opacity", "0");
   await expect(page.locator(".signature")).toHaveCSS("opacity", "0");
+  await expect(emphasis).toHaveCSS("opacity", "0");
   await expect(page.locator(".signature span:last-child")).toHaveCSS(
     "opacity",
     "1",
@@ -67,6 +71,7 @@ test("DaherOS fits small screens and keeps the full message with reduced motion"
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole("heading")).toHaveText(headline);
   await expect(page.locator(".signature")).toHaveText(signature);
+  await expect(page.locator(".signature b")).toHaveCSS("opacity", "1");
   await expect(page.locator("#replay")).toBeHidden();
   expect(
     await page
