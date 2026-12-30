@@ -12,7 +12,7 @@ body {
   margin: 0;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   gap: clamp(12px, 3svh, 72px);
   padding: max(3.6svh, env(safe-area-inset-top))
     max(4vw, env(safe-area-inset-right)) max(5svh, env(safe-area-inset-bottom))
@@ -88,7 +88,7 @@ button:hover {
 main {
   align-self: center;
   justify-self: center;
-  width: min(88vw, 148svh, 1920px, 100%);
+  width: min(88vw, 139svh, 1920px, 100%);
   container-type: inline-size;
 }
 h1 {
@@ -159,25 +159,46 @@ h1 span {
   background-clip: text;
   color: transparent;
 }
-.today {
-  font-size: 4.67cqw;
-  font-weight: 610;
-  line-height: 1.18;
-  letter-spacing: -0.028em;
-  padding-top: 0.8em;
+.assisted {
+  font-size: 5.1cqw;
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  padding-top: 0.84em;
 }
 .faster {
-  margin: 0.125em 0 0 -0.03em;
+  margin: 0.05em 0 0.12em -0.025em;
   width: max-content;
   color: #ff6b55;
-  font-size: 2.77em;
+  font-size: 2.75em;
   font-weight: 820;
   line-height: 1;
   letter-spacing: -0.036em;
   transform-origin: left center;
 }
+.closing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4cqw;
+  gap: 1rem;
+}
+.signature {
+  display: grid;
+  gap: 0.12em;
+  font-size: clamp(15px, 1.84cqw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+  color: #d4d9f4;
+  margin: 0;
+  border-left: 2px solid #b8aaff;
+  padding-left: 1em;
+}
+.signature strong {
+  color: #f3f6f5;
+  font-weight: 680;
+}
 nav {
-  justify-self: center;
   gap: 0.3em;
   font-size: clamp(44px, min(4.5vw, 7.7svh), 80px);
   padding: 0.29em;
@@ -250,18 +271,28 @@ nav a:focus-visible::after {
       63% center;
   }
   main {
-    width: min(85vw, 50svh, 670px);
+    width: min(85vw, 41svh, 670px);
   }
   h1 {
     grid-template-columns: 100%;
-    gap: 8cqw;
+    gap: 6cqw;
   }
   .window {
     font-size: 10.45cqw;
   }
-  .today {
-    font-size: 9.85cqw;
+  .assisted {
+    font-size: 9.9cqw;
     padding: 0 0 0 8cqw;
+  }
+  .closing {
+    flex-direction: column;
+    margin-top: 7cqw;
+    gap: 8cqw;
+  }
+  .signature {
+    align-self: stretch;
+    padding-left: 7.5cqw;
+    font-size: max(15px, 5.25cqw);
   }
   nav {
     font-size: clamp(44px, min(12vw, 7svh), 68px);
@@ -278,16 +309,29 @@ nav a:focus-visible::after {
     display: none;
   }
 }
-@media (max-height: 510px) and (orientation: landscape) {
+@media (max-height: 560px) and (orientation: landscape) {
   body {
     padding-block: 6px max(6px, env(safe-area-inset-bottom));
     gap: 5px;
   }
   main {
     width: min(
-      85vw,
-      calc((100svh - 145px - env(safe-area-inset-bottom)) * 2.5)
+      90vw,
+      calc((100svh - 140px - env(safe-area-inset-bottom)) * 2.4)
     );
+  }
+  .closing {
+    width: min(92vw, max(100%, 470px));
+    margin: 2.25cqw 0 0 50%;
+    transform: translateX(-50%);
+    gap: 10px;
+  }
+  .signature {
+    font-size: 13px;
+  }
+  nav {
+    gap: 0.16em;
+    padding: 0.2em;
   }
 }
 @media (forced-colors: active) {
@@ -309,15 +353,24 @@ nav a:focus-visible::after {
   .done {
     animation: expand 0.67s 0.35s cubic-bezier(0.23, 1, 0.32, 1) both;
   }
-  .with,
   .things {
-    animation: reveal 0.56s 1.47s ease-out both;
-  }
-  .things {
-    animation-delay: 1.75s;
+    animation: reveal 0.5s 1.35s ease-out both;
   }
   .faster {
-    animation: accelerate 0.42s 2.93s both;
+    animation: accelerate 0.42s 2.07s both;
+  }
+  .with {
+    animation: reveal 0.4s 2.52s ease-out both;
+  }
+  .signature,
+  .signature span {
+    animation: reveal 0.45s 3.25s ease-out both;
+  }
+  .signature span:first-of-type {
+    animation-delay: 3.78s;
+  }
+  .signature span:last-child {
+    animation-delay: 4.25s;
   }
 }
 @keyframes open-window {

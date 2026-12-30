@@ -10,6 +10,7 @@ updateReplay();
 reduced.addEventListener("change", updateReplay);
 replay.addEventListener("click", () => {
   for (const animation of stage.getAnimations({ subtree: true })) {
+    if (!(animation instanceof CSSAnimation)) continue;
     animation.currentTime = 0;
     animation.play();
   }
