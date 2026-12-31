@@ -171,9 +171,9 @@
     "pt": {
       "area": "Operação de campo",
       "title": "Android para acompanhamento de entregas",
-      "summary": "Trabalhei na unificação de variantes, notificações e continuidade offline de um sistema de courier.",
+      "summary": "Unifiquei os aplicativos dos entregadores de Portugal e da Espanha e implementei notificações e suporte ao uso offline.",
       "contributions": [
-        "Unifiquei aplicativos de idioma único usando dimensões de flavors do Gradle.",
+        "Usei as dimensões de flavors do Gradle para unificar os aplicativos de Portugal e da Espanha em um só, com traduções e personalizações por país.",
         "Implementei notificações FCM que acionavam eventos dentro do app e melhorei a investigação de problemas com Crashlytics.",
         "Viabilizei uso offline por entregadores com persistência local de dados."
       ]
@@ -181,9 +181,9 @@
     "en": {
       "area": "Field operations",
       "title": "Android for delivery tracking",
-      "summary": "Worked on variant consolidation, notifications and offline continuity in a courier system.",
+      "summary": "I combined the courier apps for Portugal and Spain into one Android app and added notifications and offline support.",
       "contributions": [
-        "Unified single-language applications using Gradle flavor dimensions.",
+        "I used Gradle flavor dimensions to combine the Android apps for Portugal and Spain into one app with translations and customizations for each country.",
         "Implemented FCM notifications that triggered in-app events and improved issue investigation with Crashlytics.",
         "Enabled offline use for couriers through local data persistence."
       ]
