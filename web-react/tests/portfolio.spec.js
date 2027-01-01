@@ -486,7 +486,7 @@ test("certificates preserve ordering, OR filters, official preview and focus res
     "LangChain- Agentic AI Engineering with LangChain & LangGraph",
   );
   await page.goto("/pt/certificacoes");
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(16);
   const mobile = page.viewportSize().width < 621;
   if (mobile)
     await page
@@ -495,11 +495,11 @@ test("certificates preserve ordering, OR filters, official preview and focus res
   await page.getByRole("button", { name: "Flutter", exact: true }).click();
   await expect(page.locator(".certificate-gallery-card")).toHaveCount(1);
   await page.getByRole("button", { name: "AI", exact: true }).click();
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(13);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(14);
   await page
     .getByRole("button", { name: "Limpar filtros", exact: true })
     .click();
-  await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
+  await expect(page.locator(".certificate-gallery-card")).toHaveCount(16);
   const card = page.locator(".certificate-gallery-card").first();
   await expect(card).toContainText(
     "AI Agents & Workflows - The Practical Guide",
@@ -530,6 +530,24 @@ test("certificates preserve ordering, OR filters, official preview and focus res
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(card).toBeFocused();
+
+  const cowork = page.locator(".certificate-gallery-card").nth(2);
+  await expect(cowork).toContainText("Introduction to Claude Cowork");
+  await expect(cowork).toContainText("Anthropic Education");
+  await cowork.click();
+  await expect(page.locator("dialog .certificate-verify")).toHaveAttribute(
+    "href",
+    "https://verify.skilljar.com/c/sppyd2x5w76x",
+  );
+  await expect(image).toHaveAttribute(
+    "src",
+    /anthropic-introduction-to-claude-cowork\.jpg$/,
+  );
+  await expect
+    .poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0))
+    .toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(cowork).toBeFocused();
 });
 test("article and iOS alias preserve complete copy, figures and sharing", async ({
   page,
@@ -619,7 +637,7 @@ test("all primary pages have one main landmark and pass accessibility checks", a
   ]) {
     await page.goto("/pt" + path);
     if (path === "/certificacoes")
-      await expect(page.locator(".certificate-gallery-card")).toHaveCount(15);
+      await expect(page.locator(".certificate-gallery-card")).toHaveCount(16);
     await expect(page.getByRole("main")).toHaveCount(1);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -766,7 +784,7 @@ test("project and certificates remain readable with JavaScript disabled", async 
   );
   await expect(page.locator("main")).toContainText("Flutter");
   await page.goto("http://127.0.0.1:4173/pt/certificacoes/");
-  await expect(page.locator(".certificate-card")).toHaveCount(15);
+  await expect(page.locator(".certificate-card")).toHaveCount(16);
   await expect(page.locator("main")).toContainText("Anthropic");
   await page.goto("http://127.0.0.1:4173/pt/experiencias/");
   await expect(page.locator(".experience-record")).toHaveCount(12);

@@ -58,6 +58,34 @@
       }
     },
     {
+      "id": "skilljar-sppyd2x5w76x",
+      "credential_id": "sppyd2x5w76x",
+      "provider": "skilljar",
+      "issuer": "Anthropic Education",
+      "title": "Introduction to Claude Cowork",
+      "holder": "Leone Souza",
+      "completed_on": "2026-07-20",
+      "verification_url": "https://verify.skilljar.com/c/sppyd2x5w76x",
+      "course_url": "https://anthropic.skilljar.com/introduction-to-claude-cowork",
+      "verified_on": "2026-12-31",
+      "verification_status": "verified",
+      "technologies": ["AI", "Claude Cowork"],
+      "artifacts": {
+        "pdf": {
+          "path": "assets/certificates/originals/anthropic-introduction-to-claude-cowork.pdf",
+          "media_type": "application/pdf",
+          "bytes": 107271,
+          "sha256": "30efbfd430cc181e8f8325c8cf409dc089e9a1a12a7fba6086b6d2c9728b8851"
+        },
+        "image": {
+          "path": "assets/certificates/originals/anthropic-introduction-to-claude-cowork.jpg",
+          "media_type": "image/jpeg",
+          "bytes": 264700,
+          "sha256": "b6745055fe77c6a664f93396a0b072d776648863d81451697d5920a51d59b292"
+        }
+      }
+    },
+    {
       "id": "skilljar-5fx3uazp9qpf",
       "credential_id": "5fx3uazp9qpf",
       "provider": "skilljar",

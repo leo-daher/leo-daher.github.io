@@ -8,7 +8,7 @@ void main() {
     ) async {
       final catalog = await CertificateCatalog.load();
 
-      expect(catalog.certificates, hasLength(15));
+      expect(catalog.certificates, hasLength(16));
       expect(catalog.issuerCount, 3);
       final latest = catalog.certificates.first;
       expect(latest.title, 'AI Agents & Workflows - The Practical Guide');
@@ -17,13 +17,22 @@ void main() {
         catalog.groupsByYear.map((group) => group.year),
         orderedEquals([2026, 2024, 2021, 2015]),
       );
-      expect(catalog.groupsByYear[0].certificates, hasLength(12));
+      expect(catalog.groupsByYear[0].certificates, hasLength(13));
       expect(catalog.groupsByYear[1].certificates, hasLength(1));
       expect(catalog.groupsByYear[2].certificates, hasLength(1));
       expect(catalog.groupsByYear[3].certificates, hasLength(1));
       expect(
         catalog.technologyTags,
         containsAll(const ['C# / .NET', 'AI', 'Agents', 'Flutter', 'MCP']),
+      );
+      final cowork = catalog.certificates.singleWhere(
+        (certificate) => certificate.id == 'skilljar-sppyd2x5w76x',
+      );
+      expect(cowork.title, 'Introduction to Claude Cowork');
+      expect(cowork.completedOn, DateTime(2026, 7, 20));
+      expect(
+        cowork.verificationUrl.toString(),
+        'https://verify.skilljar.com/c/sppyd2x5w76x',
       );
       final aspNetCertificate = catalog.certificates.singleWhere(
         (certificate) =>
